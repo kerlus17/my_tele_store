@@ -6,6 +6,7 @@ import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/features/admin/add_categories/presentation/bloc/get_all_admin_categories/get_all_admin_categories_bloc.dart';
 import 'package:tele_store/features/admin/add_categories/presentation/bloc/update_category/update_category_bloc.dart';
 import 'package:tele_store/features/admin/add_categories/presentation/widgets/update/update_category_bottom_sheet.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class update_category_icon_widget extends StatelessWidget {
   const update_category_icon_widget({
@@ -51,7 +52,7 @@ class update_category_icon_widget extends StatelessWidget {
       },
       child: const Icon(
         Icons.edit,
-        color: Colors.green,
+        color: ColorsDark.success,
         size: 25,
       ),
     );

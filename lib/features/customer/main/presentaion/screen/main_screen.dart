@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tele_store/core/enums/nav_bar_enum.dart';
 
 import 'package:tele_store/core/style/theme/assets_extension.dart';
+import 'package:tele_store/features/customer/cart/presentaion/screen/cart_screen.dart';
 import 'package:tele_store/features/customer/favourite/presentation/screen/favourite_screen.dart';
 import 'package:tele_store/features/customer/home/presentation/screen/home_screen.dart';
 import 'package:tele_store/features/customer/main/presentaion/cubit/main_cubit.dart';
@@ -41,6 +42,8 @@ class MainScreen extends StatelessWidget {
                     return const FavouriteScreen();
                   } else if (cubit.navBarEnum == NavBarEnum.profile) {
                     return const ProfileScrren();
+                  } else if (cubit.navBarEnum == NavBarEnum.cart) {
+                    return const CartScreen();
                   }
 
                   return HomeScreen();

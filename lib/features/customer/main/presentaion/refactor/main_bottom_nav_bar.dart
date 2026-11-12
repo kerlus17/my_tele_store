@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tele_store/core/common/animation/animate_do.dart';
+import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/enums/nav_bar_enum.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
+import 'package:tele_store/core/routes/app_routes.dart';
 import 'package:tele_store/core/style/images/app_images.dart';
+import 'package:tele_store/features/customer/cart/presentaion/bloc/add_product_to_cart/add_product_to_cart_bloc.dart';
 import 'package:tele_store/features/customer/main/presentaion/cubit/main_cubit.dart';
 import 'package:tele_store/features/customer/main/presentaion/widgets/icon_tap_nav_bar.dart';
 import 'package:tele_store/features/customer/main/presentaion/widgets/notification_bar_icon.dart';
@@ -67,7 +70,16 @@ class MainBottomNavBar extends StatelessWidget {
                                           NavBarEnum.notifications,
                                     ),
                                   ),
-
+                                  IconTapNavBar(
+                                    onTap: () {
+                                      cubit.selectedNavBarIcons(
+                                        NavBarEnum.cart,
+                                      );
+                                    },
+                                    icon: AppImages.carShop,
+                                    isSelected:
+                                        cubit.navBarEnum == NavBarEnum.cart,
+                                  ),
                                   IconTapNavBar(
                                     onTap: () {
                                       cubit.selectedNavBarIcons(
@@ -89,6 +101,7 @@ class MainBottomNavBar extends StatelessWidget {
                                     isSelected:
                                         cubit.navBarEnum == NavBarEnum.profile,
                                   ),
+                                   
                                 ],
                               ),
                             ),
@@ -100,27 +113,35 @@ class MainBottomNavBar extends StatelessWidget {
                 ],
               ),
 
-              Positioned(
-                top: -12,
-                left: -8,
-                child: Container(
-                  height: 100.h,
-                  width: 100.w,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(context.assets.bigNavBar!),
+              BlocProvider(
+                create: (context) => sl<AddProductToCartBloc>(),
+                child: Positioned(
+                  top: -12,
+                  left: -8,
+                  child: GestureDetector(
+                    onTap: () {
+                      context.pushName(AppRoutes.cartScreen);
+                    },
+                    child: Container(
+                      height: 100.h,
+                      width: 100.w,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(context.assets.bigNavBar!),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            AppImages.carShop,
+                            color: context.color.onAccent,
+                            height: 20.h,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-
-              Positioned(
-                left: 35,
-                top: 17,
-                child: SvgPicture.asset(
-                  AppImages.carShop,
-                  color: Colors.white,
-                  height: 20.h,
                 ),
               ),
             ],

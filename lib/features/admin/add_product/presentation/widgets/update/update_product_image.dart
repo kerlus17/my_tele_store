@@ -6,6 +6,7 @@ import 'package:tele_store/core/common/toast/show_toast.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/extentions/string_extension.dart';
 import 'package:tele_store/language/lang_keys.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class UpdateProductImage extends StatelessWidget {
   const UpdateProductImage({required this.imgList, super.key});
@@ -42,12 +43,12 @@ class UpdateProductImage extends StatelessWidget {
                   height: 90.h,
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
-                    color: Colors.grey.withOpacity(0.8),
+                    color: ColorsDark.textMuted.withOpacity(0.8),
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: const Center(
                     child: CircularProgressIndicator(
-                      color: Colors.white,
+                      color: ColorsDark.white,
                     ),
                   ),
                 );
@@ -94,7 +95,7 @@ class UpdateSelectedImageProduct extends StatelessWidget {
             height: 90.h,
             width: MediaQuery.of(context).size.width,
             decoration: BoxDecoration(
-              color: Colors.grey.withOpacity(0.8),
+              color: ColorsDark.textMuted.withOpacity(0.8),
               borderRadius: BorderRadius.circular(15),
               image: DecorationImage(
                 fit: BoxFit.fill,
@@ -109,14 +110,14 @@ class UpdateSelectedImageProduct extends StatelessWidget {
             height: 90.h,
             width: MediaQuery.of(context).size.width,
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.3),
+              color: ColorsDark.black.withOpacity(0.3),
               borderRadius: BorderRadius.circular(15),
             ), // BoxDecoration
             child: const Center(
               child: Icon(
                 Icons.add_a_photo_outlined,
                 size: 50,
-                color: Colors.white,
+                color: ColorsDark.white,
               ),
             ),
           ),

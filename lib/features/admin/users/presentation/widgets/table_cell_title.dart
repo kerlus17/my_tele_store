@@ -4,6 +4,7 @@ import 'package:tele_store/core/common/widgets/custom_text.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/style/fonts/font_family_helper.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class TableCellTitle extends StatelessWidget {
   const TableCellTitle({required this.icon, required this.title, super.key});
@@ -21,7 +22,7 @@ class TableCellTitle extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: Colors.white,
+            color: ColorsDark.white,
             size: 20,
           ),
           SizedBox(

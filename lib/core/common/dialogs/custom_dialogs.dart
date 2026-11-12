@@ -22,7 +22,7 @@ class CustomDialog {
       barrierDismissible: false,
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.grey,
+        backgroundColor: context.color.navBarbg,
         title: Padding(
           padding: EdgeInsets.only(
             top: 30.h,
@@ -35,7 +35,7 @@ class CustomDialog {
                 fontWeight: FontWeightHelper.medium,
                 fontFamily: FontFamilyHelper.poppinsEnglish,
                 fontSize: 18.sp,
-                color: Colors.black,
+                color: context.color.textColor,
               ),
               softWrap: true,
               textAlign: TextAlign.center,
@@ -44,7 +44,7 @@ class CustomDialog {
         ),
         actions: [
           CustomButton(
-            backgroundColor: Colors.red,
+            backgroundColor: context.color.error,
             onPressed: onPressed,
             text: textButton1,
             width: 320.w,

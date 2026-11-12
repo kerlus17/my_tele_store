@@ -4,10 +4,12 @@ import 'package:tele_store/core/app/upload_image/cubit/cubit/upload_image_cubit.
 import 'package:tele_store/core/common/screens/underbuild_screen.dart';
 import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/routes/base_route.dart';
+import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
 import 'package:tele_store/features/admin/home_admin/presentation/screens/home_admin_screen.dart';
 import 'package:tele_store/features/auth/presentation/bloc/bloc/auth_bloc.dart';
 import 'package:tele_store/features/auth/presentation/screens/login_screen.dart';
 import 'package:tele_store/features/auth/presentation/screens/signup_screen.dart';
+import 'package:tele_store/features/customer/cart/presentaion/screen/cart_screen.dart';
 import 'package:tele_store/features/customer/category/presentation/screen/category_screen.dart';
 import 'package:tele_store/features/customer/main/presentaion/cubit/main_cubit.dart';
 import 'package:tele_store/features/customer/main/presentaion/screen/main_screen.dart';
@@ -28,6 +30,7 @@ class AppRoutes {
   static const String productsViewAll = 'productsViewAll';
   static const String searchScreen = 'searchScreen';
   static const String splash = 'splash';
+  static const String cartScreen = 'cartScreen';
 
   static Route<void> onGenerateRoute(RouteSettings settings) {
     final args = settings.arguments;
@@ -75,10 +78,18 @@ class AppRoutes {
         );
 
       case Productdetails:
+        final product = args is ProductGetAllModel
+            ? args
+            : ProductGetAllModel(
+                args.toString(),
+                null,
+                null,
+                null,
+                null,
+                null,
+              );
         return BaseRoute(
-          page: ProductDetailsScreen(
-            productId: args! as int,
-          ),
+          page: ProductDetailsScreen(product: product),
         );
       case productsViewAll:
         return BaseRoute(
@@ -87,6 +98,10 @@ class AppRoutes {
       case searchScreen:
         return BaseRoute(
           page: SearchScreen(),
+        );
+      case cartScreen:
+        return BaseRoute(
+          page: CartScreen(),
         );
 
       default:

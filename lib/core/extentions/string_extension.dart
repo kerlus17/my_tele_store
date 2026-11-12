@@ -8,7 +8,6 @@ extension StringFormate on String {
   //   return replaceAll(RegExp(r'^\["?|"\]?|"$'), '');
   // }
   String imageProductFormate() {
-    // تنظيف الـ String من أي أقواس أو علامات تنصيص
     String cleanedUrl = trim().replaceAll(RegExp(r'^[\["]+|[\]"]+$'), '');
 
     // معالجة الروابط المعطلة أو القديمة
@@ -31,8 +30,11 @@ extension StringFormate on String {
   }
 
   String convertLongString() {
-    final shortString = split(' ').sublist(0, split(' ').length - 2).join(' ');
-    return shortString;
+    final words = split(' ');
+    if (words.length <= 2) {
+      return this;
+    }
+    return words.sublist(0, words.length - 2).join(' ');
   }
 
   String convertDataFormate() {

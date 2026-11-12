@@ -47,10 +47,11 @@ class ProductDetailsModel {
 
 @JsonSerializable()
 class CategoryDateilaModel {
-  CategoryDateilaModel(this.name);
+  CategoryDateilaModel(this.name, this.id);
 
   factory CategoryDateilaModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryDateilaModelFromJson(json);
 
   final String name;
+  final String? id;
 }

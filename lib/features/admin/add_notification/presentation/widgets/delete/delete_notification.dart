@@ -42,7 +42,7 @@ class DeleteNotification extends StatelessWidget {
               },
               child: Icon(
                 Icons.delete,
-                color: Colors.red,
+                color: ColorsDark.error,
               ),
             );
           },

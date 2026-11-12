@@ -70,11 +70,11 @@ class CustomTextField extends StatelessWidget {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: const BorderSide(color: Colors.red),
+          borderSide: BorderSide(color: context.color.error!),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: const BorderSide(color: Colors.red),
+          borderSide: BorderSide(color: context.color.error!),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 20,
@@ -93,7 +93,7 @@ class CustomTextField extends StatelessWidget {
               fontSize: 14.sp,
             ),
         errorStyle: context.textStyle.copyWith(
-          color: Colors.red,
+          color: context.color.error,
           fontWeight: FontWeight.w400,
           fontSize: 12.sp,
         ),

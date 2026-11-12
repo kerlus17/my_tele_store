@@ -31,9 +31,9 @@ class FavouriteBody extends StatelessWidget {
                     fontWeight: FontWeightHelper.bold,
                     fontSize: 16.sp,
                   ),
-                ), 
+                ),
               ],
-            ); 
+            );
           }
           return GridView.builder(
             shrinkWrap: true,
@@ -48,11 +48,9 @@ class FavouriteBody extends StatelessWidget {
             itemBuilder: (context, index) {
               final list = context.read<FavouriteCubit>().getAllFavourites;
               return CustomProductItem(
-                price: double.parse(list[index].price),
-                categoryName: list[index].categoryName,
-                title: list[index].title,
-                imgUrl: list[index].image,
-                productid: int.parse(list[index].id),
+                product: list[index],
+                quantity: 1,
+               
               );
             },
           );

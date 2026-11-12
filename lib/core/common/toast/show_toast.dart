@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:tele_store/core/extentions/context_extension.dart';
 
 class ShowToast {
   const ShowToast._();
@@ -15,8 +16,8 @@ class ShowToast {
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: seconds ?? 3,
-        backgroundColor: Colors.red,
-        textColor: Colors.white,
+        backgroundColor: context.color.error,
+        textColor: context.color.onAccent,
         fontSize: 16.sp,
       );
 
@@ -30,8 +31,8 @@ class ShowToast {
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: seconds ?? 1,
-        backgroundColor: Colors.green,
-        textColor: Colors.white,
+        backgroundColor: context.color.success,
+        textColor: context.color.onAccent,
         fontSize: 16.sp,
       );
 }

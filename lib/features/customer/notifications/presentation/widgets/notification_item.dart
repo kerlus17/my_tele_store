@@ -7,12 +7,6 @@ import 'package:tele_store/core/routes/app_routes.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
 import 'package:tele_store/core/style/images/app_images.dart';
 
-const _cardColor = Color(0xFF1E3F86);
-const _borderColor = Color(0xFFD4537E);
-const _iconTileColor = Color(0xFFD4537E);
-const _bodyColor = Color(0xFFB5D4F4);
-const _timeColor = Color(0xFF85B7EB);
-const _closeColor = Color(0xFFED93B1);
 
 class NotificationItem extends StatelessWidget {
   const NotificationItem({
@@ -56,10 +50,10 @@ class NotificationItem extends StatelessWidget {
                 transform: Matrix4.skewX(skew),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: _cardColor,
+                    color: context.color.containerLinear1,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: isRead ? Colors.transparent : _borderColor,
+                      color: isRead ? Colors.transparent : context.color.cardBorder!,
                       width: isRead ? 0 : 0.8,
                     ),
                   ),
@@ -76,15 +70,15 @@ class NotificationItem extends StatelessWidget {
                     height: 44.r,
                     width: 44.r,
                     decoration: BoxDecoration(
-                      color: _iconTileColor,
+                      color: context.color.bluePinkLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
                         AppImages.notification,
                         height: 24.h,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
+                        colorFilter: ColorFilter.mode(
+                          context.color.onAccent!,
                           BlendMode.srcIn,
                         ),
                       ),
@@ -104,7 +98,7 @@ class NotificationItem extends StatelessWidget {
                           theme: context.textStyle.copyWith(
                             fontSize: 14.sp,
                             fontWeight: FontWeightHelper.bold,
-                            color: Colors.white,
+                            color: context.color.onAccent,
                           ),
                         ),
                         SizedBox(height: 2.h),
@@ -114,7 +108,7 @@ class NotificationItem extends StatelessWidget {
                           theme: context.textStyle.copyWith(
                             fontSize: 12.sp,
                             fontWeight: FontWeightHelper.regular,
-                            color: _bodyColor,
+                            color: context.color.onAccentSoft,
                           ),
                         ),
                         SizedBox(height: 6.h),
@@ -124,7 +118,7 @@ class NotificationItem extends StatelessWidget {
                           theme: context.textStyle.copyWith(
                             fontSize: 11.sp,
                             fontWeight: FontWeightHelper.regular,
-                            color: _timeColor,
+                            color: context.color.onAccentSoft,
                           ),
                         ),
                       ],

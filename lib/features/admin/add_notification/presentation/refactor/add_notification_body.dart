@@ -5,6 +5,7 @@ import 'package:tele_store/core/common/loading/empty_screen.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/bloc/get_all_notification_admin/get_all_notification_admin_bloc.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/widgets/add_notification_item.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/widgets/create/create_notification.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class AddNotificationBody extends StatelessWidget {
   const AddNotificationBody({super.key});
@@ -48,7 +49,7 @@ class AddNotificationBody extends StatelessWidget {
                             loading: () {
                               return const Center(
                                 child: CircularProgressIndicator(
-                                  color: Colors.white,
+                                  color: ColorsDark.white,
                                 ),
                               );
                             },

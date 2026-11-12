@@ -5,15 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tele_store/core/routes/app_routes.dart';
 import 'package:tele_store/core/serves/shared_pref/pref_keys.dart';
 import 'package:tele_store/core/serves/shared_pref/shared_pref.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
-const _bgColor = Color(0xFF0E1A3A);
-const _pink = Color(0xFFD4537E);
-const _pinkDark = Color(0xFF993556);
-const _pinkLight = Color(0xFFED93B1);
-const _blue = Color(0xFF1E3F86);
-const _blueDark = Color(0xFF152B5E);
-const _blueDot = Color(0xFF2C4A8C);
-const _textSoft = Color(0xFFB5D4F4);
 
 const double _skew = -0.14; // ميل الأشكال الكبيرة
 const double _tileSkew = -0.1; // ميل مربع اللوجو
@@ -116,7 +109,7 @@ class _SplashViewState extends State<SplashView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _bgColor,
+      backgroundColor: ColorsDark.mainColor,
       body: Stack(
         children: [
           // ===== الأشكال المايلة في الخلفية =====
@@ -125,29 +118,29 @@ class _SplashViewState extends State<SplashView> {
             right: -70.w,
             width: 230.w,
             height: 200.h,
-            color: _pink,
+            color: ColorsDark.pink,
           ),
           _SkewedShape(
             top: 105.h,
             right: -100.w,
             width: 210.w,
             height: 90.h,
-            color: _pinkDark,
+            color: ColorsDark.pinkDark,
           ),
           _SkewedShape(
             bottom: -60.h,
             left: -80.w,
             width: 270.w,
             height: 210.h,
-            color: _blue,
-            borderColor: _pink,
+            color: ColorsDark.blueDark,
+            borderColor: ColorsDark.pink,
           ),
           _SkewedShape(
             bottom: 150.h,
             left: -90.w,
             width: 180.w,
             height: 70.h,
-            color: _blueDark,
+            color: ColorsDark.navBarDark,
           ),
 
           // ===== المحتوى =====
@@ -169,7 +162,7 @@ class _SplashViewState extends State<SplashView> {
                         child: Text(
                           'Skip',
                           style: TextStyle(
-                            color: _textSoft,
+                            color: ColorsDark.textSoft,
                             fontSize: 13.sp,
                           ),
                         ),
@@ -203,7 +196,7 @@ class _SplashViewState extends State<SplashView> {
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: active ? _pinkLight : _blueDot,
+                          color: active ? ColorsDark.pinkLight : ColorsDark.border,
                         ),
                       ),
                     );
@@ -220,8 +213,8 @@ class _SplashViewState extends State<SplashView> {
                     child: ElevatedButton(
                       onPressed: _onNext,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _pink,
-                        foregroundColor: Colors.white,
+                        backgroundColor: ColorsDark.pink,
+                        foregroundColor: ColorsDark.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -275,14 +268,14 @@ class _SplashPage extends StatelessWidget {
                     transform: Matrix4.skewY(_tileSkew),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: _blue,
+                        color: ColorsDark.blueDark,
                         borderRadius: BorderRadius.circular(26),
-                        border: Border.all(color: _pinkLight),
+                        border: Border.all(color: ColorsDark.pinkLight),
                       ),
                     ),
                   ),
                 ),
-                Icon(data.icon, size: 44.r, color: Colors.white),
+                Icon(data.icon, size: 44.r, color: ColorsDark.white),
               ],
             ),
           ),
@@ -291,7 +284,7 @@ class _SplashPage extends StatelessWidget {
             data.title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white,
+              color: ColorsDark.white,
               fontSize: 28.sp,
               fontWeight: FontWeight.bold,
             ),
@@ -301,7 +294,7 @@ class _SplashPage extends StatelessWidget {
             data.description,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: _textSoft,
+              color: ColorsDark.textSoft,
               fontSize: 13.sp,
               height: 1.5,
             ),

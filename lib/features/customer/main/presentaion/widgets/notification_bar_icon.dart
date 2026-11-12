@@ -23,7 +23,7 @@ class NotificationBarIcon extends StatelessWidget {
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return SvgPicture.asset(
             AppImages.notification,
-            color: isSelected ? context.color.navBarSelectedTab : Colors.grey,
+            color: isSelected ? context.color.navBarSelectedTab : context.color.inactive,
             height: 25.h,
           ).animate(target: isSelected ? 1 : 0).scaleXY(end: 1.2);
         }
@@ -42,21 +42,21 @@ class NotificationBarIcon extends StatelessWidget {
           badgeContent: TextApp(
             text: numberOfNotifi>=9 ? '9+': numberOfNotifi.toString(),
             theme: context.textStyle.copyWith(
-              color: Colors.white,
+              color: context.color.onAccent,
               fontWeight: FontWeightHelper.bold,
               fontSize: 11.sp,
             ),
             textAlign: TextAlign.center,
           ),
           badgeStyle: badges.BadgeStyle(
-            badgeColor: Colors.pink,
+            badgeColor: context.color.bluePinkLight!,
             padding: EdgeInsets.all(5.h),
             elevation: 0,
           ),
 
           child: SvgPicture.asset(
             AppImages.notification,
-            color: isSelected ? context.color.navBarSelectedTab : Colors.grey,
+            color: isSelected ? context.color.navBarSelectedTab : context.color.inactive,
             height: 25.h,
           ).animate(target: isSelected ? 1 : 0).scaleXY(end: 1.2),
         );

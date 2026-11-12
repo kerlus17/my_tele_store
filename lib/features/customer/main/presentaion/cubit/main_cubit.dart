@@ -20,6 +20,9 @@ class MainCubit extends Cubit<MainState> {
     } else if (viewEnum == NavBarEnum.profile) {
       navBarEnum = NavBarEnum.profile;
     }
+    else if (viewEnum == NavBarEnum.cart) {
+      navBarEnum = NavBarEnum.cart;
+    }
     emit(MainState.barSelectedIcon(navBarenum: navBarEnum));
   }
 }

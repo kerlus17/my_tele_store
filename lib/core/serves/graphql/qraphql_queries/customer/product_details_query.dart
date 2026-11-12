@@ -19,6 +19,7 @@ class ProductDetailsQueries {
           images
           description
           category{
+            id
             name
           }
         }

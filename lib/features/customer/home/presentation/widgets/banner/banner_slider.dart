@@ -90,9 +90,9 @@ class _BannerSliderState extends State<BannerSlider> {
                     imageUrl: widget.imglist[index],
                     fit: BoxFit.fill,
                     placeholder: (context, url) => const SizedBox.shrink(),
-                    errorWidget: (context, url, error) => const Icon(
+                    errorWidget: (context, url, error) => Icon(
                       Icons.error,
-                      color: Colors.red,
+                      color: context.color.error,
                       size: 30,
                     ),
                   ),
@@ -122,7 +122,7 @@ class _BannerSliderState extends State<BannerSlider> {
                   borderRadius: BorderRadius.circular(10),
                   color: ActivateIntent == entry.key
                       ? context.color.bluePinkLight
-                      : Colors.grey,
+                      : context.color.inactive,
                 ),
               );
             }).toList(),

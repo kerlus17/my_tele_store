@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hive_ce/hive.dart';
 
 part 'get_all_product_response.g.dart';
 
@@ -10,6 +11,9 @@ class GetAllProductResponse {
 
   factory GetAllProductResponse.fromJson(Map<String, dynamic> json) =>
       _$GetAllProductResponseFromJson(json);
+
+
+
 
   List<ProductGetAllModel> get productGetAllList {
     if (data.productsLsit.isEmpty) {
@@ -31,12 +35,24 @@ class ProductGetAllData {
 }
 
 @JsonSerializable()
+@HiveType(typeId: 2)
 class ProductGetAllModel {
+  @HiveField(0)
   final String? id;
+
+  @HiveField(1)
   final String? title;
+
+  @HiveField(2)
   final double? price;
+
+  @HiveField(3)
   final List<String>? images;
+
+  @HiveField(4)
   final String? description;
+
+  @HiveField(5)
   final CategoryProductModel? category;
 
   ProductGetAllModel(
@@ -55,10 +71,14 @@ class ProductGetAllModel {
 }
 
 @JsonSerializable()
+@HiveType(typeId: 3)
 class CategoryProductModel {
   CategoryProductModel(this.id, this.name);
 
+  @HiveField(0)
   final String? id;
+
+  @HiveField(1)
   final String? name;
 
   factory CategoryProductModel.fromJson(Map<String, dynamic> json) =>

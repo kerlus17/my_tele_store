@@ -35,8 +35,8 @@ class ProfileChangeMode extends StatelessWidget {
           scale: 0.75,
           child: Switch.adaptive(
             value: cubit.isDark,
-            inactiveTrackColor: const Color(0xff262626),
-            activeColor: Colors.green,
+            inactiveTrackColor: context.color.switchTrack,
+            activeColor: context.color.success,
             onChanged: (value) {
               cubit.changeAppThemeMode();
             },

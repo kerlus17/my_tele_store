@@ -142,7 +142,7 @@ state.whenOrNull(
               },
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Icon(Icons.delete, color: Colors.red, size: 25),
+                child: Icon(Icons.delete, color: ColorsDark.error, size: 25),
               ),
             );
           },
@@ -155,7 +155,7 @@ state.whenOrNull(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
-                      color: Colors.red,
+                      color: ColorsDark.error,
                       strokeWidth: 2,
                     ),
                   ),
@@ -170,7 +170,7 @@ state.whenOrNull(
                 },
                 child: const Padding(
                   padding: EdgeInsets.all(8),
-                  child: Icon(Icons.delete, color: Colors.red, size: 25),
+                  child: Icon(Icons.delete, color: ColorsDark.error, size: 25),
                 ),
               );
             }

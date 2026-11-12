@@ -36,7 +36,7 @@ class CustomCreateDropDown extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           dropdownColor: ColorsDark.blueDark,
           style: TextStyle(
-            color: Colors.black,
+            color: ColorsDark.white,
             fontSize: 14.sp,
             fontWeight: FontWeightHelper.medium,
             fontFamily: FontFamilyHelper.poppinsEnglish,
@@ -44,7 +44,7 @@ class CustomCreateDropDown extends StatelessWidget {
           elevation: 16,
           icon: const Icon(
             Icons.expand_more,
-            color: Colors.white,
+            color: ColorsDark.white,
           ),
           onChanged: onChanged,
           value: items.isNotEmpty ? value : null,
@@ -53,7 +53,7 @@ class CustomCreateDropDown extends StatelessWidget {
             text: hintText,
             theme: context.textStyle.copyWith(
               fontSize: 14.sp,
-              color: Colors.white,
+              color: ColorsDark.white,
               fontFamily: FontFamilyHelper.poppinsEnglish,
             ),
           ),

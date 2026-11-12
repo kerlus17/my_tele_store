@@ -50,6 +50,6 @@ void main() async {
   } catch (e) {
     print('Hive setup error on web: $e');
   }
-
+debugPrint('favouriteBox ready: ${HiveDatabase().favouriteBox != null}');
   runApp(const tele_store());
 }

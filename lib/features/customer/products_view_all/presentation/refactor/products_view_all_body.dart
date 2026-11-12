@@ -72,20 +72,15 @@ class _ProductsViewAllBodyState extends State<ProductsViewAllBody> {
                     itemBuilder: (context, index) {
                       final product = state.productsList[index];
 
-                      final rawImageUrl =
-                          (product.images != null && product.images!.isNotEmpty)
-                          ? product.images!.first
-                          : '';
+                  
 
                       return CustomProductItem(
+                        product: product,
+                        quantity: 1,
                         key: ValueKey(
                           product.id ?? index,
-                        ), 
-                        price: product.price ?? 0,
-                        categoryName: product.category?.name ?? '',
-                        title: product.title ?? '',
-                        productid: int.parse(product.id ?? '0'),
-                        imgUrl: rawImageUrl.imageProductFormate(), 
+                        ),
+                       
                       );
                     },
                   ),

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tele_store/core/common/toast/show_toast.dart';
 import 'package:tele_store/features/admin/add_product/presentation/bloc/delete_product/delete_product_bloc.dart';
 import 'package:tele_store/features/admin/add_product/presentation/bloc/get_all_admin_products/get_all_admin_products_bloc.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class DeleteProductWidget extends StatelessWidget {
   const DeleteProductWidget({
@@ -46,13 +47,13 @@ class DeleteProductWidget extends StatelessWidget {
                   height: 15.h,
                   width: 15.w,
                   child: const CircularProgressIndicator(
-                    color: Colors.white,
+                    color: ColorsDark.white,
                   ),
                 );
               }
               return const Icon(
                 Icons.delete,
-                color: Colors.red,
+                color: ColorsDark.error,
                 size: 25,
               ); // Icon
             },
@@ -65,7 +66,7 @@ class DeleteProductWidget extends StatelessWidget {
                 },
                 child: Icon(
                   Icons.delete,
-                  color: Colors.red,
+                  color: ColorsDark.error,
                   size: 25,
                 ), // Icon
               ); // InkWell

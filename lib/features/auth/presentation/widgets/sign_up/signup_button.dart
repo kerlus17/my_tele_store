@@ -42,8 +42,8 @@ class SignupButton extends StatelessWidget {
               onPressed: () {},
               height: 50.h,
               width: MediaQuery.of(context).size.width,
-              child: const CircularProgressIndicator(
-                color: Colors.white,
+              child: CircularProgressIndicator(
+                color: context.color.onAccent,
               ),
             );
           },

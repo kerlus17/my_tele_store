@@ -55,12 +55,14 @@ extension AddProductToCartEventPatterns on AddProductToCartEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( AddNewProductCartEvent value)?  addProduct,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( AddNewProductCartEvent value)?  addProduct,TResult Function( HandleState value)?  handled,TResult Function( DeleteTheProduct value)?  delete,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case AddNewProductCartEvent() when addProduct != null:
-return addProduct(_that);case _:
+return addProduct(_that);case HandleState() when handled != null:
+return handled(_that);case DeleteTheProduct() when delete != null:
+return delete(_that);case _:
   return orElse();
 
 }
@@ -78,12 +80,14 @@ return addProduct(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( AddNewProductCartEvent value)  addProduct,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( AddNewProductCartEvent value)  addProduct,required TResult Function( HandleState value)  handled,required TResult Function( DeleteTheProduct value)  delete,}){
 final _that = this;
 switch (_that) {
 case _Started():
 return started(_that);case AddNewProductCartEvent():
-return addProduct(_that);case _:
+return addProduct(_that);case HandleState():
+return handled(_that);case DeleteTheProduct():
+return delete(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -100,12 +104,14 @@ return addProduct(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( AddNewProductCartEvent value)?  addProduct,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( AddNewProductCartEvent value)?  addProduct,TResult? Function( HandleState value)?  handled,TResult? Function( DeleteTheProduct value)?  delete,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case AddNewProductCartEvent() when addProduct != null:
-return addProduct(_that);case _:
+return addProduct(_that);case HandleState() when handled != null:
+return handled(_that);case DeleteTheProduct() when delete != null:
+return delete(_that);case _:
   return null;
 
 }
@@ -122,11 +128,13 @@ return addProduct(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( ProductGetAllModel product,  int quantity,  int productId)?  addProduct,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult Function( CartItemModel product)?  delete,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case AddNewProductCartEvent() when addProduct != null:
-return addProduct(_that.product,_that.quantity,_that.productId);case _:
+return addProduct(_that.product,_that.quantity);case HandleState() when handled != null:
+return handled(_that.isIncrement,_that.product);case DeleteTheProduct() when delete != null:
+return delete(_that.product);case _:
   return orElse();
 
 }
@@ -144,11 +152,13 @@ return addProduct(_that.product,_that.quantity,_that.productId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( ProductGetAllModel product,  int quantity,  int productId)  addProduct,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( ProductGetAllModel product,  int quantity)  addProduct,required TResult Function( bool isIncrement,  ProductGetAllModel product)  handled,required TResult Function( CartItemModel product)  delete,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case AddNewProductCartEvent():
-return addProduct(_that.product,_that.quantity,_that.productId);case _:
+return addProduct(_that.product,_that.quantity);case HandleState():
+return handled(_that.isIncrement,_that.product);case DeleteTheProduct():
+return delete(_that.product);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -165,11 +175,13 @@ return addProduct(_that.product,_that.quantity,_that.productId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( ProductGetAllModel product,  int quantity,  int productId)?  addProduct,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult? Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult? Function( CartItemModel product)?  delete,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case AddNewProductCartEvent() when addProduct != null:
-return addProduct(_that.product,_that.quantity,_that.productId);case _:
+return addProduct(_that.product,_that.quantity);case HandleState() when handled != null:
+return handled(_that.isIncrement,_that.product);case DeleteTheProduct() when delete != null:
+return delete(_that.product);case _:
   return null;
 
 }
@@ -213,12 +225,11 @@ String toString() {
 
 
 class AddNewProductCartEvent implements AddProductToCartEvent {
-  const AddNewProductCartEvent({required this.product, required this.quantity, required this.productId});
+  const AddNewProductCartEvent({required this.product, required this.quantity});
   
 
  final  ProductGetAllModel product;
  final  int quantity;
- final  int productId;
 
 /// Create a copy of AddProductToCartEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -230,16 +241,16 @@ $AddNewProductCartEventCopyWith<AddNewProductCartEvent> get copyWith => _$AddNew
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddNewProductCartEvent&&(identical(other.product, product) || other.product == product)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.productId, productId) || other.productId == productId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddNewProductCartEvent&&(identical(other.product, product) || other.product == product)&&(identical(other.quantity, quantity) || other.quantity == quantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,product,quantity,productId);
+int get hashCode => Object.hash(runtimeType,product,quantity);
 
 @override
 String toString() {
-  return 'AddProductToCartEvent.addProduct(product: $product, quantity: $quantity, productId: $productId)';
+  return 'AddProductToCartEvent.addProduct(product: $product, quantity: $quantity)';
 }
 
 
@@ -250,7 +261,7 @@ abstract mixin class $AddNewProductCartEventCopyWith<$Res> implements $AddProduc
   factory $AddNewProductCartEventCopyWith(AddNewProductCartEvent value, $Res Function(AddNewProductCartEvent) _then) = _$AddNewProductCartEventCopyWithImpl;
 @useResult
 $Res call({
- ProductGetAllModel product, int quantity, int productId
+ ProductGetAllModel product, int quantity
 });
 
 
@@ -267,12 +278,145 @@ class _$AddNewProductCartEventCopyWithImpl<$Res>
 
 /// Create a copy of AddProductToCartEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? product = null,Object? quantity = null,Object? productId = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? product = null,Object? quantity = null,}) {
   return _then(AddNewProductCartEvent(
 product: null == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
 as ProductGetAllModel,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as int,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
 as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class HandleState implements AddProductToCartEvent {
+  const HandleState({required this.isIncrement, required this.product});
+  
+
+ final  bool isIncrement;
+ final  ProductGetAllModel product;
+
+/// Create a copy of AddProductToCartEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HandleStateCopyWith<HandleState> get copyWith => _$HandleStateCopyWithImpl<HandleState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HandleState&&(identical(other.isIncrement, isIncrement) || other.isIncrement == isIncrement)&&(identical(other.product, product) || other.product == product));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,isIncrement,product);
+
+@override
+String toString() {
+  return 'AddProductToCartEvent.handled(isIncrement: $isIncrement, product: $product)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $HandleStateCopyWith<$Res> implements $AddProductToCartEventCopyWith<$Res> {
+  factory $HandleStateCopyWith(HandleState value, $Res Function(HandleState) _then) = _$HandleStateCopyWithImpl;
+@useResult
+$Res call({
+ bool isIncrement, ProductGetAllModel product
+});
+
+
+
+
+}
+/// @nodoc
+class _$HandleStateCopyWithImpl<$Res>
+    implements $HandleStateCopyWith<$Res> {
+  _$HandleStateCopyWithImpl(this._self, this._then);
+
+  final HandleState _self;
+  final $Res Function(HandleState) _then;
+
+/// Create a copy of AddProductToCartEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? isIncrement = null,Object? product = null,}) {
+  return _then(HandleState(
+isIncrement: null == isIncrement ? _self.isIncrement : isIncrement // ignore: cast_nullable_to_non_nullable
+as bool,product: null == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
+as ProductGetAllModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class DeleteTheProduct implements AddProductToCartEvent {
+  const DeleteTheProduct({required this.product});
+  
+
+ final  CartItemModel product;
+
+/// Create a copy of AddProductToCartEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DeleteTheProductCopyWith<DeleteTheProduct> get copyWith => _$DeleteTheProductCopyWithImpl<DeleteTheProduct>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeleteTheProduct&&(identical(other.product, product) || other.product == product));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,product);
+
+@override
+String toString() {
+  return 'AddProductToCartEvent.delete(product: $product)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DeleteTheProductCopyWith<$Res> implements $AddProductToCartEventCopyWith<$Res> {
+  factory $DeleteTheProductCopyWith(DeleteTheProduct value, $Res Function(DeleteTheProduct) _then) = _$DeleteTheProductCopyWithImpl;
+@useResult
+$Res call({
+ CartItemModel product
+});
+
+
+
+
+}
+/// @nodoc
+class _$DeleteTheProductCopyWithImpl<$Res>
+    implements $DeleteTheProductCopyWith<$Res> {
+  _$DeleteTheProductCopyWithImpl(this._self, this._then);
+
+  final DeleteTheProduct _self;
+  final $Res Function(DeleteTheProduct) _then;
+
+/// Create a copy of AddProductToCartEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? product = null,}) {
+  return _then(DeleteTheProduct(
+product: null == product ? _self.product : product // ignore: cast_nullable_to_non_nullable
+as CartItemModel,
   ));
 }
 

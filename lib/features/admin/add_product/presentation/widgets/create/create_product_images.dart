@@ -5,6 +5,7 @@ import 'package:tele_store/core/app/upload_image/cubit/cubit/upload_image_cubit.
 import 'package:tele_store/core/common/toast/show_toast.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/language/lang_keys.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class CreateProductImages extends StatelessWidget {
   const CreateProductImages({super.key});
@@ -41,12 +42,12 @@ class CreateProductImages extends StatelessWidget {
                       height: 90.h,
                       width: MediaQuery.of(context).size.width,
                       decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.8),
+                        color: ColorsDark.textMuted.withOpacity(0.8),
                         borderRadius: BorderRadius.circular(15),
                       ), // BoxDecoration
                       child: const Center(
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: ColorsDark.white,
                         ),
                       ));
                 }
@@ -92,7 +93,7 @@ class _selectyourProductImage extends StatelessWidget {
               height: 90.h,
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.8),
+                  color: ColorsDark.textMuted.withOpacity(0.8),
                   borderRadius: BorderRadius.circular(15),
                   image: DecorationImage(
                       image: NetworkImage(context
@@ -106,13 +107,13 @@ class _selectyourProductImage extends StatelessWidget {
               height: 90.h,
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.8),
+                color: ColorsDark.textMuted.withOpacity(0.8),
                 borderRadius: BorderRadius.circular(15),
               ), // BoxDecoration
               child: const Icon(
                 Icons.add_a_photo_outlined,
                 size: 50,
-                color: Colors.white,
+                color: ColorsDark.white,
               ),
             ),
           );

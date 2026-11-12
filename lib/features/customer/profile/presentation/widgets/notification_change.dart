@@ -40,8 +40,8 @@ class NotificationChange extends StatelessWidget {
               scale: 0.75,
               child: Switch.adaptive(
                 value: value,
-                inactiveTrackColor: const Color(0xff262626),
-                activeColor: Colors.green,
+                inactiveTrackColor: context.color.switchTrack,
+                activeColor: context.color.success,
                 onChanged: (value) {
                   FirebaseCloudMessaging.instance.controllerForUserSubscribe();
                   if (FirebaseCloudMessaging.instance.isNotificationSubscribe ==

@@ -8,6 +8,7 @@ import 'package:tele_store/core/style/fonts/font_family_helper.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
 import 'package:tele_store/features/admin/add_categories/presentation/widgets/delete/delete_category_icon_widget.dart';
 import 'package:tele_store/features/admin/add_categories/presentation/widgets/update/update_category_icon_widget.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class AddCatgeoryItem extends StatelessWidget {
   const AddCatgeoryItem({
@@ -76,7 +77,7 @@ class AddCatgeoryItem extends StatelessWidget {
                 imageUrl: image,
                 errorWidget: (context, url, error) => const Icon(
                   Icons.error,
-                  color: Colors.red,
+                  color: ColorsDark.error,
                   size: 70,
                 ),
               ),

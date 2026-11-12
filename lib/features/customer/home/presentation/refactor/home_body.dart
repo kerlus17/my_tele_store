@@ -116,7 +116,7 @@ class HomeBody extends StatelessWidget {
                       height: 50.h,
                       lastRadius: 10,
                       threeRadius: 10,
-                      textColor: Colors.black,
+                      textColor: context.color.onAccent,
                       width: MediaQuery.of(context).size.width,
                       backgroundColor: context.color.bluePinkDark,
                       text: context.translate(LangKeys.view_all),

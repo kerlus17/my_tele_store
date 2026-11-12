@@ -8,6 +8,7 @@ import 'package:tele_store/features/admin/dashBoard/presentation/bloc/Products_n
 import 'package:tele_store/features/admin/dashBoard/presentation/bloc/Users_number/users_number_bloc.dart';
 import 'package:tele_store/features/admin/dashBoard/presentation/bloc/categories_number/categories_number_bloc.dart';
 import 'package:tele_store/features/admin/dashBoard/presentation/widgets/dashBoard_container.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class DashBoardBody extends StatelessWidget {
   const DashBoardBody({super.key});
@@ -52,7 +53,7 @@ class DashBoardBody extends StatelessWidget {
                     return TextApp(
                       text: errorMessage,
                       theme: context.textStyle.copyWith(
-                        color: Colors.red,
+                        color: ColorsDark.error,
                         fontSize: 16.sp,
                       ),
                     );
@@ -85,7 +86,7 @@ class DashBoardBody extends StatelessWidget {
                     return TextApp(
                       text: errorMessage,
                       theme: context.textStyle.copyWith(
-                        color: Colors.red,
+                        color: ColorsDark.error,
                         fontSize: 16.sp,
                       ),
                     );
@@ -117,7 +118,7 @@ class DashBoardBody extends StatelessWidget {
                     return TextApp(
                       text: errorMessage,
                       theme: context.textStyle.copyWith(
-                        color: Colors.red,
+                        color: ColorsDark.error,
                         fontSize: 16.sp,
                       ),
                     );

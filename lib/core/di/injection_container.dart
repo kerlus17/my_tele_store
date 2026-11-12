@@ -205,7 +205,7 @@ Future<void> _initAddProductToCartRepo() async {
   sl
     ..registerFactory(() => AddProductToCartBloc(sl()))
     ..registerLazySingleton(() => cartRepo(sl()))
-    ..registerLazySingleton(() => CartDataSource(sl()));
+    ..registerLazySingleton(() => CartDataSource());
 }
 
 Future<void> _initMarkAll() async {

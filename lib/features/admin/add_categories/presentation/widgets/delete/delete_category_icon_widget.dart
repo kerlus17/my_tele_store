@@ -58,7 +58,7 @@ class delete_category_icon_widget extends StatelessWidget {
                 },
                 child: const Icon(
                   Icons.delete,
-                  color: Colors.red,
+                  color: ColorsDark.error,
                   size: 25,
                 ),
               );
@@ -74,7 +74,7 @@ class delete_category_icon_widget extends StatelessWidget {
               },
               child: const Icon(
                 Icons.delete,
-                color: Colors.red,
+                color: ColorsDark.error,
                 size: 25,
               ),
             );

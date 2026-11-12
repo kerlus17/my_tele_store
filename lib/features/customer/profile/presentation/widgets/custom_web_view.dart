@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:tele_store/core/extentions/context_extension.dart';
 
 class CustomWebView extends StatefulWidget {
   const CustomWebView({required this.url, super.key});
@@ -32,18 +33,18 @@ class _CustomWebViewState extends State<CustomWebView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-  backgroundColor: Colors.white,
+  backgroundColor: context.color.mainColor,
   appBar: AppBar(
-    backgroundColor: Colors.white,
+    backgroundColor: context.color.mainColor,
     elevation: 0,
   ),
   body: Stack(
     children: [
       WebViewWidget(controller: _controller),
       if (isLoading)
-        const Center(
+        Center(
           child: CircularProgressIndicator(
-            color: Colors.black,
+            color: context.color.textColor,
           ),
         ),
     ],

@@ -17,6 +17,7 @@ import 'package:tele_store/features/admin/add_notification/presentation/screens/
 import 'package:tele_store/features/admin/add_product/presentation/screens/add_product_screen.dart';
 import 'package:tele_store/features/admin/dashBoard/presentation/screens/dash_board_screen.dart';
 import 'package:tele_store/features/admin/users/presentation/screens/user_screen.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 List<DrawerItemModel> adminDrawerList(BuildContext context) {
   return <DrawerItemModel>[
@@ -24,12 +25,12 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     DrawerItemModel(
       icon: const Icon(
         Icons.dashboard,
-        color: Colors.white,
+        color: ColorsDark.white,
       ),
       title: TextApp(
         text: 'DashBoard',
         theme: context.textStyle.copyWith(
-          color: Colors.white,
+          color: ColorsDark.white,
           fontSize: 17.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
@@ -39,11 +40,11 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     ),
     //Categories
     DrawerItemModel(
-      icon: const Icon(Icons.category_outlined, color: Colors.white),
+      icon: const Icon(Icons.category_outlined, color: ColorsDark.white),
       title: TextApp(
         text: 'Categories',
         theme: context.textStyle.copyWith(
-          color: Colors.white,
+          color: ColorsDark.white,
           fontSize: 17.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
@@ -55,12 +56,12 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     DrawerItemModel(
       icon: const Icon(
         Icons.production_quantity_limits,
-        color: Colors.white,
+        color: ColorsDark.white,
       ),
       title: TextApp(
         text: 'Products',
         theme: context.textStyle.copyWith(
-          color: Colors.white,
+          color: ColorsDark.white,
           fontSize: 17.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
@@ -72,12 +73,12 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     DrawerItemModel(
       icon: const Icon(
         Icons.people_alt_rounded,
-        color: Colors.white,
+        color: ColorsDark.white,
       ),
       title: TextApp(
         text: 'Users',
         theme: context.textStyle.copyWith(
-          color: Colors.white,
+          color: ColorsDark.white,
           fontSize: 17.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
@@ -89,12 +90,12 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     DrawerItemModel(
       icon: const Icon(
         Icons.notifications_active,
-        color: Colors.white,
+        color: ColorsDark.white,
       ),
       title: TextApp(
         text: 'Notifications',
         theme: context.textStyle.copyWith(
-          color: Colors.white,
+          color: ColorsDark.white,
           fontSize: 17.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
@@ -106,7 +107,7 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
     DrawerItemModel(
       icon: const Icon(
         Icons.exit_to_app,
-        color: Colors.white,
+        color: ColorsDark.white,
       ),
       title: GestureDetector(
         onTap: () {
@@ -124,7 +125,7 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
         child: const Text(
           'Logout',
           style: TextStyle(
-            color: Colors.white,
+            color: ColorsDark.white,
             fontFamily: 'Poppins',
             fontWeight: FontWeightHelper.bold,
             fontSize: 17,

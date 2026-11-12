@@ -4,21 +4,26 @@ import 'package:tele_store/core/common/widgets/custome_app_bar.dart';
 import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/extentions/string_extension.dart';
+import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
 import 'package:tele_store/features/customer/product_details/presentation/bloc/product_details/product_details_bloc.dart';
 import 'package:tele_store/features/customer/product_details/presentation/refactor/add_to_cart_button.dart';
 import 'package:tele_store/features/customer/product_details/presentation/refactor/product_custom_painter.dart';
 import 'package:tele_store/features/customer/product_details/presentation/refactor/product_datails_body.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
-  const ProductDetailsScreen({required this.productId, super.key});
+  const ProductDetailsScreen({required this.product, super.key});
 
-  final int productId;
+  final ProductGetAllModel product;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<ProductDetailsBloc>()
-        ..add(ProductDetailsEvent.fetchDetailsProduct(productId: productId)),
+        ..add(
+          ProductDetailsEvent.fetchDetailsProduct(
+            productId: int.parse(product.id ?? '0'),
+          ),
+        ),
       child: BlocBuilder<ProductDetailsBloc, ProductDetailsState>(
         builder: (context, state) {
           return state.when(
@@ -56,7 +61,7 @@ class ProductDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     ProductDatailsBody(
-                    productDetailsmodel: success,
+                      productDetailsmodel: success,
                     ),
                   ],
                 ),

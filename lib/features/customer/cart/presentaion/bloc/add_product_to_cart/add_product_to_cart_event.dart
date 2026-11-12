@@ -6,6 +6,18 @@ class AddProductToCartEvent with _$AddProductToCartEvent {
   const factory AddProductToCartEvent.addProduct({
     required ProductGetAllModel product,
     required int quantity,
-    required int productId,
   }) = AddNewProductCartEvent;
+
+  const factory AddProductToCartEvent.handled({
+    required bool isIncrement,
+
+    required ProductGetAllModel product,
+  }) = HandleState;
+
+
+
+  const factory AddProductToCartEvent.delete({
+    required CartItemModel product,
+  }) = DeleteTheProduct;
+
 }

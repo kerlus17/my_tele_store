@@ -5,6 +5,7 @@ import 'package:tele_store/core/common/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:tele_store/features/admin/add_notification/data/models/add_notification_model.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/bloc/get_all_notification_admin/get_all_notification_admin_bloc.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/widgets/edit/edit_notification_bottom_sheet.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 class EditNotification extends StatelessWidget {
   const EditNotification({required this.notification, super.key});
   final AddNotificationModel notification;
@@ -27,7 +28,7 @@ class EditNotification extends StatelessWidget {
       },
       child: const Icon(
         Icons.edit,
-        color: Colors.yellow,
+        color: ColorsDark.warning,
       ),
     );
   }

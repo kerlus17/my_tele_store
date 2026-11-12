@@ -15,6 +15,7 @@ import 'package:tele_store/features/admin/add_product/presentation/bloc/get_all_
 import 'package:tele_store/features/admin/add_product/presentation/bloc/update_product/update_product_bloc.dart';
 import 'package:tele_store/features/admin/add_product/presentation/widgets/delete/delete_product_widget.dart';
 import 'package:tele_store/features/admin/add_product/presentation/widgets/update/update_product_bottom_sheet.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class ProductAdminItem extends StatelessWidget {
   const ProductAdminItem({
@@ -88,7 +89,7 @@ class ProductAdminItem extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   icon: const Icon(
                     Icons.edit,
-                    color: Colors.green,
+                    color: ColorsDark.success,
                   ),
                 ),
               ],
@@ -101,7 +102,7 @@ class ProductAdminItem extends StatelessWidget {
                   imageUrl: imgUrl.imageProductFormate(),
                   errorWidget: (context, url, error) => const Icon(
                     Icons.error,
-                    color: Colors.red,
+                    color: ColorsDark.error,
                     size: 70,
                   ),
                 ),

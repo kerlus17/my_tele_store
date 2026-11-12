@@ -64,13 +64,13 @@ class CategoriesItem extends StatelessWidget {
                         width: boxWidth,
                         errorWidget: (context, url, error) => Container(
                           decoration: BoxDecoration(
-                            color: Colors.grey[100],
+                            color: context.color.shimmerBase,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Icon(
                               Icons.image_not_supported_outlined,
-                              color: Colors.grey,
+                              color: context.color.inactive,
                               size: 24,
                             ),
                           ),

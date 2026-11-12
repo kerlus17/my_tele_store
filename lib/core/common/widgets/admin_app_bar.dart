@@ -5,6 +5,7 @@ import 'package:tele_store/core/common/widgets/custom_text.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/style/fonts/font_family_helper.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AdminAppBar({
@@ -29,7 +30,7 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
           fontSize: 18.sp,
           fontFamily: FontFamilyHelper.poppinsEnglish,
           fontWeight: FontWeightHelper.bold,
-          color: Colors.white,
+          color: ColorsDark.white,
         ),
       ), // TextApp
       leading: isMain
@@ -39,7 +40,7 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
               icon: const Icon(
                 Icons.menu,
-                color: Colors.white,
+                color: ColorsDark.white,
               ),
             )
           : const SizedBox.shrink(),

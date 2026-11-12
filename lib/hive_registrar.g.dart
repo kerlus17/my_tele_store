@@ -4,18 +4,20 @@
 
 import 'package:hive_ce/hive_ce.dart';
 import 'package:tele_store/features/admin/add_notification/data/models/add_notification_model.dart';
-import 'package:tele_store/features/customer/favourite/data/model/add_favourite_model.dart';
+import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
-    registerAdapter(AddFavouriteModelAdapter());
     registerAdapter(AddNotificationModelAdapter());
+    registerAdapter(CategoryProductModelAdapter());
+    registerAdapter(ProductGetAllModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
-    registerAdapter(AddFavouriteModelAdapter());
     registerAdapter(AddNotificationModelAdapter());
+    registerAdapter(CategoryProductModelAdapter());
+    registerAdapter(ProductGetAllModelAdapter());
   }
 }

@@ -83,7 +83,7 @@ class _CreateCategoryBottomSheetWidgetState
                 ),
                 CustomButton(
                   onPressed: () {},
-                  backgroundColor: Colors.red,
+                  backgroundColor: ColorsDark.error,
                   lastRadius: 10,
                   threeRadius: 10,
                   text: 'Remove',
@@ -150,7 +150,7 @@ class _CreateCategoryBottomSheetWidgetState
                       height: 50.h,
                       width: MediaQuery.of(context).size.width,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: ColorsDark.white,
                         borderRadius: BorderRadius.circular(20),
                       ), // BoxDecoration
                       child: const Center(

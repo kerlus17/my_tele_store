@@ -49,11 +49,9 @@ class SearchBody extends StatelessWidget {
                           ),
                       itemBuilder: (context, index) {
                         return CustomProductItem(
-                          price: productList[index].price ?? 0,
-                          categoryName: productList[index].category!.name ?? '',
-                          title: productList[index].title ?? '',
-                          imgUrl: productList[index].images!.first,
-                          productid: int.parse(productList[index].id ?? '0'),
+                          product: productList[index],
+                          quantity: 1,
+                        
                         );
                       },
                     ),

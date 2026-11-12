@@ -59,7 +59,7 @@ class UserAvatarImage extends StatelessWidget {
                     ? NetworkImage(context.read<UploadImageCubit>().getImageUrl)
                           as ImageProvider
                     : AssetImage(AppImages.userAvatar),
-                backgroundColor: Colors.black.withOpacity(0.2),
+                backgroundColor: context.color.scrim!.withOpacity(0.2),
                 child: Stack(
                   alignment: AlignmentDirectional.center,
                   children: [
@@ -70,7 +70,7 @@ class UserAvatarImage extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: isUploadedImage
                             ? Colors.transparent
-                            : Colors.black.withOpacity(0.4),
+                            : context.color.scrim!.withOpacity(0.4),
                       ),
                     ),
 
@@ -82,9 +82,9 @@ class UserAvatarImage extends StatelessWidget {
                           onPressed: () {
                             context.read<UploadImageCubit>().removeImage();
                           },
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.delete,
-                            color: Colors.red,
+                            color: context.color.error,
                           ), // Icon
                         ), // IconButton
                       )
@@ -93,9 +93,9 @@ class UserAvatarImage extends StatelessWidget {
                         onPressed: () {
                           context.read<UploadImageCubit>().uploadImage();
                         },
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.add_a_photo,
-                          color: Colors.white,
+                          color: context.color.onAccent,
                         ),
                       ),
                   ],

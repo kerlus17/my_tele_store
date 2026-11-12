@@ -1,1 +1,1 @@
-enum NavBarEnum { home, notifications, profile, favourite }
+enum NavBarEnum { home, notifications, profile, favourite,cart }

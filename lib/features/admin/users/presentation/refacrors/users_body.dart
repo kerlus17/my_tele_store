@@ -5,6 +5,7 @@ import 'package:tele_store/core/common/loading/empty_screen.dart';
 import 'package:tele_store/features/admin/users/presentation/bloc/get_all_users/get_all_users_bloc.dart';
 import 'package:tele_store/features/admin/users/presentation/widgets/search_for_users.dart';
 import 'package:tele_store/features/admin/users/presentation/widgets/table_for_users.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class UsersBody extends StatelessWidget {
   const UsersBody({super.key});
@@ -31,7 +32,7 @@ class UsersBody extends StatelessWidget {
                           loading: () {
                             return const Center(
                               child: CircularProgressIndicator(
-                                color: Colors.white,
+                                color: ColorsDark.white,
                               ),
                             );
                           },

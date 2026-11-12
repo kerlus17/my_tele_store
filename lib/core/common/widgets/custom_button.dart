@@ -41,7 +41,7 @@ class CustomButton extends StatelessWidget {
       width: width,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor ?? Colors.black,
+          backgroundColor: backgroundColor ?? context.color.bluePinkLight,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(threeRadius ?? 20),
@@ -55,12 +55,12 @@ class CustomButton extends StatelessWidget {
         child: isLoading
             ? Center(
                 child: CircularProgressIndicator(
-                  color: textColor ?? Colors.white,
+                  color: textColor ?? context.color.onAccent,
                 ),
               )
             : TextApp(
                 theme: context.textStyle.copyWith(
-                  color: textColor ?? Colors.white,
+                  color: textColor ?? context.color.onAccent,
                   fontWeight: FontWeightHelper.medium,
                   fontFamily: FontFamilyHelper.poppinsEnglish,
                   fontSize: 16.sp,

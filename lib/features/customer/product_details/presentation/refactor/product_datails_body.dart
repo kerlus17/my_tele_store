@@ -6,6 +6,7 @@ import 'package:tele_store/core/common/widgets/custom_share_button.dart';
 import 'package:tele_store/core/common/widgets/custom_text.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
+import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
 import 'package:tele_store/features/customer/favourite/presentation/cubit/favourite/favourite_cubit.dart';
 import 'package:tele_store/features/customer/product_details/data/models/product_details_response.dart';
 import 'package:tele_store/features/customer/product_details/presentation/widgets/product_details_image_slider.dart';
@@ -40,12 +41,19 @@ class ProductDatailsBody extends StatelessWidget {
                       ),
                       onTap: () async {
                         await context.read<FavouriteCubit>().manageFavourite(
-                          categoryName:
-                              productDetailsmodel.category?.name ?? '',
-                          productId: productDetailsmodel.id.toString(),
-                          image: productDetailsmodel.images.first,
-                          price: productDetailsmodel.price.toString(),
-                          title: productDetailsmodel.title ?? '',
+                          product: ProductGetAllModel(
+                            productDetailsmodel.id?.toString(),
+                            productDetailsmodel.title,
+                            productDetailsmodel.price,
+                            productDetailsmodel.images,
+                            productDetailsmodel.description,
+                            productDetailsmodel.category != null
+                                ? CategoryProductModel(
+                                    productDetailsmodel.category?.id,
+                                    productDetailsmodel.category?.name,
+                                  )
+                                : null,
+                          ),
                         );
                       },
                     );

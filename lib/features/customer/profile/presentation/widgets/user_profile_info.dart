@@ -23,9 +23,9 @@ class UserProfileInfo extends StatelessWidget {
             width: 80.w,
             fit: BoxFit.fill,
             imageUrl: userInfo.userImage!,
-            errorWidget: (context, url, error) => const Icon(
+            errorWidget: (context, url, error) => Icon(
               Icons.error,
-              color: Colors.red,
+              color: context.color.error,
               size: 70,
             ),
           ),

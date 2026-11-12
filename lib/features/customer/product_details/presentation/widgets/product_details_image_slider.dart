@@ -67,9 +67,9 @@ class _ProductDetailsImageSliderState extends State<ProductDetailsImageSlider> {
                           fit: BoxFit.contain,
                           placeholder: (context, url) =>
                               const SizedBox.shrink(),
-                          errorWidget: (context, url, error) => const Icon(
+                          errorWidget: (context, url, error) => Icon(
                             Icons.error,
-                            color: Colors.red,
+                            color: context.color.error,
                             size: 30,
                           ),
                         ),
@@ -101,7 +101,7 @@ class _ProductDetailsImageSliderState extends State<ProductDetailsImageSlider> {
                   borderRadius: BorderRadius.circular(10),
                   color: activateIndex == entry.key
                       ? context.color.bluePinkLight
-                      : Colors.grey,
+                      : context.color.inactive,
                 ),
               );
             }).toList(),

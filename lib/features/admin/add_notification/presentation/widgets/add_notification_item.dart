@@ -75,7 +75,7 @@ class notificationInfo extends StatelessWidget {
           text: title,
           theme: context.textStyle.copyWith(
             fontSize: 14.sp,
-            color: Colors.white,
+            color: ColorsDark.white,
             fontFamily: FontFamilyHelper.poppinsEnglish,
             fontWeight: FontWeightHelper.medium,
           ),

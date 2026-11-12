@@ -9,25 +9,22 @@ import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/extentions/string_extension.dart';
 import 'package:tele_store/core/routes/app_routes.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
+import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
+import 'package:tele_store/features/customer/cart/presentaion/widgets/add_to_cart_widet_for_main.dart';
 import 'package:tele_store/features/customer/favourite/presentation/cubit/favourite/favourite_cubit.dart';
 
 class CustomProductItem extends StatelessWidget {
   const CustomProductItem({
-    required this.productid,
-    required this.title,
-    required this.categoryName,
-    required this.price,
-    required this.imgUrl,
+    required this.product,
+    required this.quantity,
+
     this.skew = -0.12,
     super.key,
   });
 
-  final String imgUrl;
-  final String categoryName;
-  final String title;
-  final double price;
-  final int productid;
   final double skew;
+  final ProductGetAllModel product;
+  final int quantity;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +33,7 @@ class CustomProductItem extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        context.pushName(AppRoutes.Productdetails, arguments: productid);
+        context.pushName(AppRoutes.Productdetails, arguments: product);
       },
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 14.h),
@@ -56,47 +53,21 @@ class CustomProductItem extends StatelessWidget {
                   ),
                 ),
               ),
-    
+
               Padding(
-                padding: EdgeInsets.all(14.r),
+                padding: EdgeInsets.fromLTRB(14.r, 44.r, 14.r, 14.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: BlocBuilder<FavouriteCubit, FavouriteState>(
-                        builder: (context, state) {
-                          return CustomFavoriteButton(
-                            size: 20,
-                            isFavorites: context
-                                .read<FavouriteCubit>()
-                                .isFavourite(
-                                  productid.toString(),
-                                ),
-                            onTap: () async {
-                              await context
-                                  .read<FavouriteCubit>()
-                                  .manageFavourite(
-                                    categoryName: categoryName,
-                                    productId: productid.toString(),
-                                    image: imgUrl,
-                                    price: price.toString(),
-                                    title: title,
-                                  );
-                            },
-                          );
-                        },
-                      ),
-                    ),
                     Expanded(
                       child: Center(
                         child: CachedNetworkImage(
-                          imageUrl: imgUrl.imageProductFormate(),
+                          imageUrl: product.images!.first.imageProductFormate(),
                           fit: BoxFit.contain,
                           width: double.infinity,
-                          errorWidget: (context, url, error) => const Icon(
+                          errorWidget: (context, url, error) => Icon(
                             Icons.error,
-                            color: Colors.red,
+                            color: context.color.error,
                             size: 50,
                           ),
                         ),
@@ -104,17 +75,17 @@ class CustomProductItem extends StatelessWidget {
                     ),
                     SizedBox(height: 6.h),
                     TextApp(
-                      text: categoryName,
+                      text: product.category!.name ?? '',
                       theme: context.textStyle.copyWith(
                         fontSize: 11.sp,
-                        color: Colors.white60,
+                        color: context.color.onAccentSoft,
                         fontWeight: FontWeightHelper.regular,
                       ),
                       maxLines: 1,
                     ),
                     SizedBox(height: 2.h),
                     TextApp(
-                      text: title,
+                      text: product.title ?? '',
                       theme: context.textStyle.copyWith(
                         fontSize: 13.sp,
                         fontWeight: FontWeightHelper.bold,
@@ -123,15 +94,44 @@ class CustomProductItem extends StatelessWidget {
                     ),
                     SizedBox(height: 2.h),
                     TextApp(
-                      text: '\$ $price',
+                      text: '\$ ${product.price}',
                       theme: context.textStyle.copyWith(
                         fontSize: 12.sp,
-                        color: Colors.white70,
+                        color: context.color.onAccentSoft,
                         fontWeight: FontWeightHelper.medium,
                       ),
                       maxLines: 1,
                     ),
                   ],
+                ),
+              ),
+
+              Positioned(
+                top: 8.r,
+                left: 2.r,
+                child: BlocBuilder<FavouriteCubit, FavouriteState>(
+                  builder: (context, state) {
+                    return CustomFavoriteButton(
+                      size: 25,
+                      isFavorites: context.read<FavouriteCubit>().isFavourite(
+                        product.id.toString(),
+                      ),
+                      onTap: () async {
+                        await context.read<FavouriteCubit>().manageFavourite(
+                          product: product,
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+
+              Positioned(
+                top: 0,
+                right: 8.r,
+                child: AddToCartWidetForMain(
+                  product: product,
+                  quantity: quantity,
                 ),
               ),
             ],

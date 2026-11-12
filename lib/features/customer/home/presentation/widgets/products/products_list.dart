@@ -24,11 +24,9 @@ class ProductsList extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           return CustomProductItem(
-            productid: int.parse(products[index].id ?? '0'),
-            imgUrl: products[index].images!.first,
-            title: products[index].title ?? '',
-            price: products[index].price ?? 0,
-            categoryName: products[index].category!.name ?? '',
+            product: products[index],
+            quantity: 1,
+           
           );
         },
       ),

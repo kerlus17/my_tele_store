@@ -51,8 +51,8 @@ Map<String, dynamic> _$ProductDetailsModelToJson(
 
 CategoryDateilaModel _$CategoryDateilaModelFromJson(
   Map<String, dynamic> json,
-) => CategoryDateilaModel(json['name'] as String);
+) => CategoryDateilaModel(json['name'] as String, json['id'] as String?);
 
 Map<String, dynamic> _$CategoryDateilaModelToJson(
   CategoryDateilaModel instance,
-) => <String, dynamic>{'name': instance.name};
+) => <String, dynamic>{'name': instance.name, 'id': instance.id};

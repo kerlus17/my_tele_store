@@ -30,7 +30,7 @@ class DarkAndLangButtons extends StatelessWidget {
                   cubit.isDark
                       ? Icons.light_mode_rounded
                       : Icons.dark_mode_rounded,
-                  color: Colors.white,
+                  color: context.color.onAccent,
                 ),
               ),
             ),
@@ -51,7 +51,7 @@ class DarkAndLangButtons extends StatelessWidget {
                 child: TextApp(
                   text: context.translate(LangKeys.language),
                   theme: context.textStyle.copyWith(
-                    color: Colors.white,
+                    color: context.color.onAccent,
                     fontSize: 16.sp,
                     fontWeight: FontWeightHelper.bold,
                   ),

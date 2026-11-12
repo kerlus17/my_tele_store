@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tele_store/core/common/toast/show_toast.dart';
 import 'package:tele_store/features/admin/add_notification/data/models/add_notification_model.dart';
 import 'package:tele_store/features/admin/add_notification/presentation/bloc/send_notification/send_notification_bloc.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class SendNotification extends StatelessWidget {
   const SendNotification({
@@ -44,14 +45,14 @@ class SendNotification extends StatelessWidget {
                 width: 25.w,
                 child: const Center(
                   child: CircularProgressIndicator(
-                    color: Colors.white,
+                    color: ColorsDark.white,
                   ),
                 ),
               );
             } else {
               return Icon(
                 Icons.send,
-                color: Colors.green,
+                color: ColorsDark.success,
               );
             }
           },
@@ -69,7 +70,7 @@ class SendNotification extends StatelessWidget {
               },
               child: Icon(
                 Icons.send,
-                color: Colors.green,
+                color: ColorsDark.success,
               ),
             );
           },

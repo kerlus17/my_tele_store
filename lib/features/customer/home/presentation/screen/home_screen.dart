@@ -67,9 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     scrollup();
                   },
                   backgroundColor: context.color.bluePinkLight,
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_upward,
-                    color: Colors.white,
+                    color: context.color.onAccent,
                     size: 30,
                   ),
                 ),

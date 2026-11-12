@@ -82,7 +82,7 @@ class _CreateCategoryBottomSheetWidgetState
                         onPressed: () {
                           context.read<UploadImageCubit>().removeImage();
                         },
-                        backgroundColor: Colors.red,
+                        backgroundColor: ColorsDark.error,
                         lastRadius: 10,
                         threeRadius: 10,
                         text: 'Remove',
@@ -151,7 +151,7 @@ class _CreateCategoryBottomSheetWidgetState
                         height: 50.h,
                         width: MediaQuery.of(context).size.width,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: ColorsDark.white,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Center(

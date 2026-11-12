@@ -5,6 +5,7 @@ import 'package:tele_store/core/app/upload_image/cubit/cubit/upload_image_cubit.
 import 'package:tele_store/core/common/toast/show_toast.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/language/lang_keys.dart';
+import 'package:tele_store/core/style/colors/colors_dark.dart';
 
 class CategoryUploadImage extends StatelessWidget {
   const CategoryUploadImage({super.key});
@@ -45,12 +46,12 @@ class CategoryUploadImage extends StatelessWidget {
                 height: 120.h,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.8),
+                  color: ColorsDark.textMuted.withOpacity(0.8),
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: const Center(
                   child: CircularProgressIndicator(
-                    color: Colors.white,
+                    color: ColorsDark.white,
                   ),
                 ),
               ),
@@ -64,7 +65,7 @@ class CategoryUploadImage extends StatelessWidget {
                 height: 120.h,
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withOpacity(0.8),
+                  color: ColorsDark.textMuted.withOpacity(0.8),
                   borderRadius: BorderRadius.circular(15),
                   image: DecorationImage(
                     image: NetworkImage(cubit.getImageUrl),
@@ -81,13 +82,13 @@ class CategoryUploadImage extends StatelessWidget {
                   height: 120.h,
                   width: MediaQuery.of(context).size.width,
                   decoration: BoxDecoration(
-                    color: Colors.grey.withOpacity(0.8),
+                    color: ColorsDark.textMuted.withOpacity(0.8),
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: const Center(
                     child: Icon(
                       Icons.add_a_photo_outlined,
-                      color: Colors.white,
+                      color: ColorsDark.white,
                       size: 50,
                     ),
                   ),
