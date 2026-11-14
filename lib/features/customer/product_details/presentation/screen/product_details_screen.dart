@@ -61,6 +61,7 @@ class ProductDetailsScreen extends StatelessWidget {
                       ),
                     ),
                     ProductDatailsBody(
+                      product: product,
                       productDetailsmodel: success,
                     ),
                   ],

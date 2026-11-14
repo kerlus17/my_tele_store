@@ -17,6 +17,7 @@ class AddProductToCartBloc
     on<AddNewProductCartEvent>(_onAddProduct);
     on<HandleState>(_handle);
     on<DeleteTheProduct>(_delete);
+    on<DeleteAllCartEvent>(_clear);
   }
 
   final cartRepo _repo;
@@ -51,6 +52,21 @@ class AddProductToCartBloc
       ),
     );
     final result = await _repo.removeProduct(event.product.docId);
+
+    result.when(
+      success: (_) => emit(AddProductToCartState.success()),
+      failure: (error) => emit(AddProductToCartState.error(error: error)),
+    );
+  }
+
+  Future<void> _clear(
+    DeleteAllCartEvent event,
+    Emitter<AddProductToCartState> emit,
+  ) async {
+    emit(
+      AddProductToCartState.loadingAll(),
+    );
+    final result = await _repo.clearCart();
 
     result.when(
       success: (_) => emit(AddProductToCartState.success()),

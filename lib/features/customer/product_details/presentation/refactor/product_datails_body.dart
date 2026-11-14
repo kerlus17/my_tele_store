@@ -10,11 +10,13 @@ import 'package:tele_store/features/admin/add_product/data/models/get_all_produc
 import 'package:tele_store/features/customer/favourite/presentation/cubit/favourite/favourite_cubit.dart';
 import 'package:tele_store/features/customer/product_details/data/models/product_details_response.dart';
 import 'package:tele_store/features/customer/product_details/presentation/widgets/product_details_image_slider.dart';
+import 'package:tele_store/features/customer/product_details/presentation/widgets/product_info_details.dart';
 
 class ProductDatailsBody extends StatelessWidget {
-  const ProductDatailsBody({required this.productDetailsmodel, super.key});
+  const ProductDatailsBody({required this.product, required this.productDetailsmodel, super.key});
 
   final ProductDetailsModel productDetailsmodel;
+  final ProductGetAllModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -64,16 +66,16 @@ class ProductDatailsBody extends StatelessWidget {
             SizedBox(
               height: 10.h,
             ),
-            ProductDetailsImageSlider(
-              imglist: productDetailsmodel.images,
+            ProductImageCardDetails(
+              imgUrl: productDetailsmodel.images.first,
             ),
             SizedBox(height: 30.h),
-            TextApp(
-              text: productDetailsmodel.title ?? '',
-              theme: context.textStyle.copyWith(
-                fontSize: 16.sp,
-                fontWeight: FontWeightHelper.bold,
-              ),
+            ProductInfoDetails(
+              categoryName: product.category!.name??'',
+              price: product.price??0,
+              title: product.title??'',
+              rating: 3.4,
+
             ),
             SizedBox(height: 15.h),
             TextApp(

@@ -55,14 +55,15 @@ extension AddProductToCartEventPatterns on AddProductToCartEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( AddNewProductCartEvent value)?  addProduct,TResult Function( HandleState value)?  handled,TResult Function( DeleteTheProduct value)?  delete,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( AddNewProductCartEvent value)?  addProduct,TResult Function( HandleState value)?  handled,TResult Function( DeleteTheProduct value)?  delete,TResult Function( DeleteAllCartEvent value)?  deleteAllCart,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case AddNewProductCartEvent() when addProduct != null:
 return addProduct(_that);case HandleState() when handled != null:
 return handled(_that);case DeleteTheProduct() when delete != null:
-return delete(_that);case _:
+return delete(_that);case DeleteAllCartEvent() when deleteAllCart != null:
+return deleteAllCart(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return delete(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( AddNewProductCartEvent value)  addProduct,required TResult Function( HandleState value)  handled,required TResult Function( DeleteTheProduct value)  delete,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( AddNewProductCartEvent value)  addProduct,required TResult Function( HandleState value)  handled,required TResult Function( DeleteTheProduct value)  delete,required TResult Function( DeleteAllCartEvent value)  deleteAllCart,}){
 final _that = this;
 switch (_that) {
 case _Started():
 return started(_that);case AddNewProductCartEvent():
 return addProduct(_that);case HandleState():
 return handled(_that);case DeleteTheProduct():
-return delete(_that);case _:
+return delete(_that);case DeleteAllCartEvent():
+return deleteAllCart(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -104,14 +106,15 @@ return delete(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( AddNewProductCartEvent value)?  addProduct,TResult? Function( HandleState value)?  handled,TResult? Function( DeleteTheProduct value)?  delete,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( AddNewProductCartEvent value)?  addProduct,TResult? Function( HandleState value)?  handled,TResult? Function( DeleteTheProduct value)?  delete,TResult? Function( DeleteAllCartEvent value)?  deleteAllCart,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case AddNewProductCartEvent() when addProduct != null:
 return addProduct(_that);case HandleState() when handled != null:
 return handled(_that);case DeleteTheProduct() when delete != null:
-return delete(_that);case _:
+return delete(_that);case DeleteAllCartEvent() when deleteAllCart != null:
+return deleteAllCart(_that);case _:
   return null;
 
 }
@@ -128,13 +131,14 @@ return delete(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult Function( CartItemModel product)?  delete,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult Function( CartItemModel product)?  delete,TResult Function()?  deleteAllCart,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case AddNewProductCartEvent() when addProduct != null:
 return addProduct(_that.product,_that.quantity);case HandleState() when handled != null:
 return handled(_that.isIncrement,_that.product);case DeleteTheProduct() when delete != null:
-return delete(_that.product);case _:
+return delete(_that.product);case DeleteAllCartEvent() when deleteAllCart != null:
+return deleteAllCart();case _:
   return orElse();
 
 }
@@ -152,13 +156,14 @@ return delete(_that.product);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( ProductGetAllModel product,  int quantity)  addProduct,required TResult Function( bool isIncrement,  ProductGetAllModel product)  handled,required TResult Function( CartItemModel product)  delete,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( ProductGetAllModel product,  int quantity)  addProduct,required TResult Function( bool isIncrement,  ProductGetAllModel product)  handled,required TResult Function( CartItemModel product)  delete,required TResult Function()  deleteAllCart,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case AddNewProductCartEvent():
 return addProduct(_that.product,_that.quantity);case HandleState():
 return handled(_that.isIncrement,_that.product);case DeleteTheProduct():
-return delete(_that.product);case _:
+return delete(_that.product);case DeleteAllCartEvent():
+return deleteAllCart();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -175,13 +180,14 @@ return delete(_that.product);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult? Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult? Function( CartItemModel product)?  delete,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( ProductGetAllModel product,  int quantity)?  addProduct,TResult? Function( bool isIncrement,  ProductGetAllModel product)?  handled,TResult? Function( CartItemModel product)?  delete,TResult? Function()?  deleteAllCart,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case AddNewProductCartEvent() when addProduct != null:
 return addProduct(_that.product,_that.quantity);case HandleState() when handled != null:
 return handled(_that.isIncrement,_that.product);case DeleteTheProduct() when delete != null:
-return delete(_that.product);case _:
+return delete(_that.product);case DeleteAllCartEvent() when deleteAllCart != null:
+return deleteAllCart();case _:
   return null;
 
 }
@@ -424,6 +430,38 @@ as CartItemModel,
 }
 
 /// @nodoc
+
+
+class DeleteAllCartEvent implements AddProductToCartEvent {
+  const DeleteAllCartEvent();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeleteAllCartEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AddProductToCartEvent.deleteAllCart()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$AddProductToCartState {
 
 
@@ -467,12 +505,13 @@ extension AddProductToCartStatePatterns on AddProductToCartState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( LoadingState value)?  loading,TResult Function( SuccessState value)?  success,TResult Function( ErrorState value)?  error,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( LoadingState value)?  loading,TResult Function( LoadingAllState value)?  loadingAll,TResult Function( SuccessState value)?  success,TResult Function( ErrorState value)?  error,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case LoadingState() when loading != null:
-return loading(_that);case SuccessState() when success != null:
+return loading(_that);case LoadingAllState() when loadingAll != null:
+return loadingAll(_that);case SuccessState() when success != null:
 return success(_that);case ErrorState() when error != null:
 return error(_that);case _:
   return orElse();
@@ -492,12 +531,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( LoadingState value)  loading,required TResult Function( SuccessState value)  success,required TResult Function( ErrorState value)  error,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( LoadingState value)  loading,required TResult Function( LoadingAllState value)  loadingAll,required TResult Function( SuccessState value)  success,required TResult Function( ErrorState value)  error,}){
 final _that = this;
 switch (_that) {
 case _Initial():
 return initial(_that);case LoadingState():
-return loading(_that);case SuccessState():
+return loading(_that);case LoadingAllState():
+return loadingAll(_that);case SuccessState():
 return success(_that);case ErrorState():
 return error(_that);case _:
   throw StateError('Unexpected subclass');
@@ -516,12 +556,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( LoadingState value)?  loading,TResult? Function( SuccessState value)?  success,TResult? Function( ErrorState value)?  error,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( LoadingState value)?  loading,TResult? Function( LoadingAllState value)?  loadingAll,TResult? Function( SuccessState value)?  success,TResult? Function( ErrorState value)?  error,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial(_that);case LoadingState() when loading != null:
-return loading(_that);case SuccessState() when success != null:
+return loading(_that);case LoadingAllState() when loadingAll != null:
+return loadingAll(_that);case SuccessState() when success != null:
 return success(_that);case ErrorState() when error != null:
 return error(_that);case _:
   return null;
@@ -540,11 +581,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( int indexId)?  loading,TResult Function()?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( int indexId)?  loading,TResult Function()?  loadingAll,TResult Function()?  success,TResult Function( String error)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case LoadingState() when loading != null:
-return loading(_that.indexId);case SuccessState() when success != null:
+return loading(_that.indexId);case LoadingAllState() when loadingAll != null:
+return loadingAll();case SuccessState() when success != null:
 return success();case ErrorState() when error != null:
 return error(_that.error);case _:
   return orElse();
@@ -564,11 +606,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( int indexId)  loading,required TResult Function()  success,required TResult Function( String error)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( int indexId)  loading,required TResult Function()  loadingAll,required TResult Function()  success,required TResult Function( String error)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case LoadingState():
-return loading(_that.indexId);case SuccessState():
+return loading(_that.indexId);case LoadingAllState():
+return loadingAll();case SuccessState():
 return success();case ErrorState():
 return error(_that.error);case _:
   throw StateError('Unexpected subclass');
@@ -587,11 +630,12 @@ return error(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( int indexId)?  loading,TResult? Function()?  success,TResult? Function( String error)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( int indexId)?  loading,TResult? Function()?  loadingAll,TResult? Function()?  success,TResult? Function( String error)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case LoadingState() when loading != null:
-return loading(_that.indexId);case SuccessState() when success != null:
+return loading(_that.indexId);case LoadingAllState() when loadingAll != null:
+return loadingAll();case SuccessState() when success != null:
 return success();case ErrorState() when error != null:
 return error(_that.error);case _:
   return null;
@@ -698,6 +742,38 @@ as int,
 
 
 }
+
+/// @nodoc
+
+
+class LoadingAllState implements AddProductToCartState {
+  const LoadingAllState();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadingAllState);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AddProductToCartState.loadingAll()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

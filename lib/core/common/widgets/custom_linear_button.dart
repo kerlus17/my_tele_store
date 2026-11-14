@@ -18,27 +18,30 @@ class CustomLinearButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: context.color.bluePinkLight!.withOpacity(0.3),
-      onTap: onPressed,
-      child: Container(
-        height: height ?? 44.h,
-        width: width ?? 44.w,
-        decoration: ShapeDecoration(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ), // RoundedRectangleBorder
-          gradient: LinearGradient(
-            colors: [
-              context.color.bluePinkLight!,
-              context.color.bluePinkDark!,
-            ],
-            begin: const Alignment(0.46, -0.89),
-            end: const Alignment(-0.46, 0.89),
+    return Transform(
+      transform: Matrix4.rotationX(-0.16),
+      child: InkWell(
+        splashColor: context.color.bluePinkLight!.withOpacity(0.3),
+        onTap: onPressed,
+        child: Container(
+          height: height ?? 44.h,
+          width: width ?? 44.w,
+          decoration: ShapeDecoration(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ), // RoundedRectangleBorder
+            gradient: LinearGradient(
+              colors: [
+                context.color.bluePinkLight!,
+                context.color.bluePinkDark!,
+              ],
+              begin: const Alignment(0.46, -0.89),
+              end: const Alignment(-0.46, 0.89),
+            ),
           ),
+          child: Center(child: child),
         ),
-        child: Center(child: child),
-      ), 
-    ); 
+      ),
+    );
   }
 }

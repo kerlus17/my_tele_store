@@ -20,4 +20,7 @@ class AddProductToCartEvent with _$AddProductToCartEvent {
     required CartItemModel product,
   }) = DeleteTheProduct;
 
+  
+  const factory AddProductToCartEvent.deleteAllCart() = DeleteAllCartEvent;
+
 }

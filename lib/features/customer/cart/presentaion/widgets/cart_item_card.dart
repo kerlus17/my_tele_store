@@ -25,137 +25,140 @@ class CartItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.color;
 
-    return Container(
-      padding: EdgeInsets.all(10.r),
-      decoration: BoxDecoration(
-        color: color.navBarbg,
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: color.switchTrack!),
-        boxShadow: [
-          BoxShadow(
-            color: color.bluePinkDark!.withOpacity(0.10),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 96.h,
-                width: 88.w,
-                padding: EdgeInsets.all(6.r),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14.r),
-                  gradient: LinearGradient(
-                    colors: [color.bluePinkLight!, color.bluePinkDark!],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
-                child: CachedNetworkImage(
-                  imageUrl: item.imageUrl.imageProductFormate(),
-                  fit: BoxFit.contain,
-                  errorWidget: (context, url, error) =>
-                      Icon(Icons.error, color: color.onAccent),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              // البيانات
-              Expanded(
-                child: SizedBox(
+    return Transform(
+      transform: Matrix4.skewX(-0.1),
+      child: Container(
+        padding: EdgeInsets.all(10.r),
+        decoration: BoxDecoration(
+          color: color.navBarbg,
+          borderRadius: BorderRadius.circular(18.r),
+          border: Border.all(color: color.switchTrack!),
+          boxShadow: [
+            BoxShadow(
+              color: color.bluePinkDark!.withOpacity(0.10),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Row(
+              children: [
+                Container(
                   height: 96.h,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 9.w,
-                              vertical: 3.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: color.bluePinkLight!.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: TextApp(
-                              text: item.product.category?.name ?? '',
-                              maxLines: 1,
-                              theme: context.textStyle.copyWith(
-                                fontSize: 10.sp,
-                                color: color.bluePinkLight,
-                                fontWeight: FontWeightHelper.medium,
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 5.h),
-                          Padding(
-                            padding: EdgeInsetsDirectional.only(end: 26.w),
-                            child: TextApp(
-                              text: item.product.title ?? '',
-                              maxLines: 1,
-                              textOverflow: TextOverflow.ellipsis,
-                              theme: context.textStyle.copyWith(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeightHelper.bold,
-                                color: color.textColor,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          TextApp(
-                            text: '\$${item.total.toStringAsFixed(2)}',
-                            theme: context.textStyle.copyWith(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeightHelper.bold,
-                              color: color.bluePinkLight,
-                            ),
-                          ),
-                          _QuantityStepper(
-                            quantity: item.quantity,
-                            onIncrement: onIncrement,
-                            onDecrement: onDecrement,
-                          ),
-                        ],
-                      ),
-                    ],
+                  width: 88.w,
+                  padding: EdgeInsets.all(6.r),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14.r),
+                    gradient: LinearGradient(
+                      colors: [color.bluePinkLight!, color.bluePinkDark!],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                  ),
+                  child: CachedNetworkImage(
+                    imageUrl: item.imageUrl.imageProductFormate(),
+                    fit: BoxFit.contain,
+                    errorWidget: (context, url, error) =>
+                        Icon(Icons.error, color: color.onAccent),
                   ),
                 ),
-              ),
-            ],
-          ),
-          // زرار الحذف
-          PositionedDirectional(
-            top: 0,
-            end: 0,
-            child: InkWell(
-              onTap: onDelete,
-              customBorder: const CircleBorder(),
-              child: Container(
-                height: 26.r,
-                width: 26.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color.error!.withOpacity(0.14),
+                SizedBox(width: 12.w),
+                // البيانات
+                Expanded(
+                  child: SizedBox(
+                    height: 96.h,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 9.w,
+                                vertical: 3.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: color.bluePinkLight!.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: TextApp(
+                                text: item.product.category?.name ?? '',
+                                maxLines: 1,
+                                theme: context.textStyle.copyWith(
+                                  fontSize: 10.sp,
+                                  color: color.bluePinkLight,
+                                  fontWeight: FontWeightHelper.medium,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 5.h),
+                            Padding(
+                              padding: EdgeInsetsDirectional.only(end: 26.w),
+                              child: TextApp(
+                                text: item.product.title ?? '',
+                                maxLines: 1,
+                                textOverflow: TextOverflow.ellipsis,
+                                theme: context.textStyle.copyWith(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeightHelper.bold,
+                                  color: color.textColor,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            TextApp(
+                              text: '\$${item.total.toStringAsFixed(2)}',
+                              theme: context.textStyle.copyWith(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeightHelper.bold,
+                                color: color.bluePinkLight,
+                              ),
+                            ),
+                            _QuantityStepper(
+                              quantity: item.quantity,
+                              onIncrement: onIncrement,
+                              onDecrement: onDecrement,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Icon(
-                  Icons.delete_outline_rounded,
-                  size: 15.r,
-                  color: color.error,
+              ],
+            ),
+            // زرار الحذف
+            PositionedDirectional(
+              top: 0,
+              end: 0,
+              child: InkWell(
+                onTap: onDelete,
+                customBorder: const CircleBorder(),
+                child: Container(
+                  height: 26.r,
+                  width: 26.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: color.error!.withOpacity(0.14),
+                  ),
+                  child: Icon(
+                    Icons.delete_outline_rounded,
+                    size: 15.r,
+                    color: color.error,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -188,7 +191,7 @@ class _QuantityStepper extends StatelessWidget {
         children: [
           _RoundButton(
             icon: Icons.remove,
-            onTap: quantity > 1 ? onDecrement : null, 
+            onTap: quantity > 1 ? onDecrement : null,
             background: color.switchTrack,
             iconColor: color.textColor,
           ),

@@ -46,7 +46,7 @@ class AddToCartWidetForMain extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.add_shopping_cart_rounded,
-                  size: 40.r,
+                  size: 30.r,
                   color: context.color.bluePinkLight,
                 ),
               ),

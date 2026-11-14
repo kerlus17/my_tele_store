@@ -1,112 +1,98 @@
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tele_store/core/common/animation/animate_do.dart';
-import 'package:tele_store/core/common/widgets/custom_container_linear_customer.dart';
+import 'package:tele_store/core/common/widgets/custom_text.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/extentions/string_extension.dart';
+import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
 
-class ProductDetailsImageSlider extends StatefulWidget {
-  const ProductDetailsImageSlider({
-    required this.imglist,
-    this.skew = -0.05,
+class ProductImageCardDetails extends StatelessWidget {
+  const ProductImageCardDetails({
+    required this.imgUrl,
+    this.discountText,
+    this.height = 170,
+    this.skew = -0.18,
     super.key,
   });
-  final List<String> imglist;
+
+  final String imgUrl;
+  final String? discountText;
+  final double height;
   final double skew;
 
   @override
-  State<ProductDetailsImageSlider> createState() =>
-      _ProductDetailsImageSliderState();
-}
-
-class _ProductDetailsImageSliderState extends State<ProductDetailsImageSlider> {
-  int activateIndex = 0;
-
-  @override
   Widget build(BuildContext context) {
-    final cardHeight = 160.h;
-    final screenWidth = MediaQuery.of(context).size.width;
+    final cardHeight = height.h;
+    final extra = math.tan(skew.abs()) * cardHeight / 2;
 
-    final extra = math.tan(widget.skew.abs()) * screenWidth / 2;
-
-    return CustomFadeInRight(
-      duration: 800,
-      child: Column(
-        children: [
-          CarouselSlider.builder(
-            itemCount: widget.imglist.length,
-            itemBuilder: (context, index, realIndex) {
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: extra),
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: Transform(
-                        alignment: Alignment.center,
-                        transform: Matrix4.skewY(widget.skew),
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            return CustomContainerLinearCustomer(
-                              height: constraints.maxHeight,
-                              width: constraints.maxWidth,
-                              child: const SizedBox.shrink(),
-                            );
-                          },
-                        ),
-                      ),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: extra),
+      child: SizedBox(
+        height: cardHeight,
+        width: double.infinity,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.skewX(skew),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: context.color.containerLinear1,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: context.color.cardBorder!,
+                      width: 0.8,
                     ),
-                    Positioned.fill(
-                      child: Padding(
-                        padding: EdgeInsets.all(12.r),
-                        child: CachedNetworkImage(
-                          imageUrl: widget.imglist[index].imageProductFormate(),
-                          fit: BoxFit.contain,
-                          placeholder: (context, url) =>
-                              const SizedBox.shrink(),
-                          errorWidget: (context, url, error) => Icon(
-                            Icons.error,
-                            color: context.color.error,
-                            size: 30,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              );
-            },
-            options: CarouselOptions(
-              height: cardHeight + extra * 2,
-              reverse: true,
-              autoPlay: true,
-              viewportFraction: 1,
-              onPageChanged: (index, reason) {
-                setState(() => activateIndex = index);
-              },
+              ),
             ),
-          ),
-          SizedBox(height: 10.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: widget.imglist.asMap().entries.map((entry) {
-              return Container(
-                width: 15.w,
-                height: 4.h,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: activateIndex == entry.key
-                      ? context.color.bluePinkLight
-                      : context.color.inactive,
+            Positioned.fill(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: extra + 16.w,
+                  vertical: 16.h,
                 ),
-              );
-            }).toList(),
-          ),
-        ],
+                child: CachedNetworkImage(
+                  imageUrl: imgUrl.imageProductFormate(),
+                  fit: BoxFit.contain,
+                  placeholder: (context, url) => const SizedBox.shrink(),
+                  errorWidget: (context, url, error) => Icon(
+                    Icons.error,
+                    color: context.color.error,
+                    size: 40,
+                  ),
+                ),
+              ),
+            ),
+            if (discountText != null)
+              Positioned(
+                top: 12.h,
+                left: extra + 10.w,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 3.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: context.color.bluePinkLight,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: TextApp(
+                    text: discountText!,
+                    theme: context.textStyle.copyWith(
+                      fontSize: 11.sp,
+                      fontWeight: FontWeightHelper.bold,
+                      color: context.color.onAccent,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

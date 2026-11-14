@@ -11,6 +11,9 @@ import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/core/routes/app_routes.dart';
 import 'package:tele_store/core/style/fonts/font_weight_helper.dart';
 import 'package:tele_store/core/style/images/app_images.dart';
+import 'package:tele_store/features/customer/cart/data/model/cart_item_model.dart';
+import 'package:tele_store/features/customer/cart/presentaion/bloc/add_product_to_cart/add_product_to_cart_bloc.dart';
+import 'package:tele_store/features/customer/cart/presentaion/controller/cart_controller.dart';
 import 'package:tele_store/features/customer/cart/presentaion/widgets/clear_cart_button.dart';
 import 'package:tele_store/features/customer/main/presentaion/cubit/main_cubit.dart';
 import 'package:tele_store/features/customer/notifications/presentation/bloc/mark_as_read/mark_as_read_bloc.dart';
@@ -76,6 +79,7 @@ class MainCustomerAppBar extends StatelessWidget
             return CustomFadeInUp(
               duration: 800,
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextApp(
                     text: 'Your Notifications',
@@ -108,22 +112,28 @@ class MainCustomerAppBar extends StatelessWidget
                           color: context.color.textColor,
                         ),
                       ),
-                       TextApp(
-                        text: '3 items',
-                        theme: context.textStyle.copyWith(
-                          fontSize: 11.sp,
-                          fontWeight: FontWeightHelper.regular,
-                          color: context.color.textColor,
-                        ),
+                      StreamBuilder<List<CartItemModel>>(
+                        stream: CartController().getProductsFromCart(),
+                        builder: (context, asyncSnapshot) {
+                          final num = asyncSnapshot.data!.length;
+
+                          return TextApp(
+                            text: num.toString(),
+                            theme: context.textStyle.copyWith(
+                              fontSize: 11.sp,
+                              fontWeight: FontWeightHelper.regular,
+                              color: context.color.textColor,
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
-                  BlocProvider(
-                    create: (context) => sl<MarkAsReadBloc>(),
-                    child: MarkAsRead(),
-                  ),
 
-                  ClearCartButton(),
+                  BlocProvider(
+                    create: (context) => sl<AddProductToCartBloc>(),
+                    child: ClearCartButton(),
+                  ),
                 ],
               ), // TextApp
             ); // CustomFadeInRight

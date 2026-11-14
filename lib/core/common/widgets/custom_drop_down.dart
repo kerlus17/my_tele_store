@@ -20,56 +20,59 @@ class CustomCreateDropDown extends StatelessWidget {
   final String? value;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 58,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: ColorsDark.blueLight,
-          width: 2,
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          iconSize: 30,
+    return Transform(
+      transform: Matrix4.skewX(-0.2),
+      child: Container(
+        height: 58,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: ColorsDark.blueLight,
+            width: 2,
+          ),
           borderRadius: BorderRadius.circular(12),
-          dropdownColor: ColorsDark.blueDark,
-          style: TextStyle(
-            color: ColorsDark.white,
-            fontSize: 14.sp,
-            fontWeight: FontWeightHelper.medium,
-            fontFamily: FontFamilyHelper.poppinsEnglish,
-          ),
-          elevation: 16,
-          icon: const Icon(
-            Icons.expand_more,
-            color: ColorsDark.white,
-          ),
-          onChanged: onChanged,
-          value: items.isNotEmpty ? value : null,
-          isExpanded: true,
-          hint: TextApp(
-            text: hintText,
-            theme: context.textStyle.copyWith(
-              fontSize: 14.sp,
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            iconSize: 30,
+            borderRadius: BorderRadius.circular(12),
+            dropdownColor: ColorsDark.blueDark,
+            style: TextStyle(
               color: ColorsDark.white,
+              fontSize: 14.sp,
+              fontWeight: FontWeightHelper.medium,
               fontFamily: FontFamilyHelper.poppinsEnglish,
             ),
-          ),
-          items: items.map<DropdownMenuItem<String>>((String value) {
-            return DropdownMenuItem<String>(
-              onTap: () {},
-              value: value,
-              child: TextApp(
-                text: value,
-                theme: context.textStyle.copyWith(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeightHelper.medium,
-                ),
+            elevation: 16,
+            icon: const Icon(
+              Icons.expand_more,
+              color: ColorsDark.white,
+            ),
+            onChanged: onChanged,
+            value: items.isNotEmpty ? value : null,
+            isExpanded: true,
+            hint: TextApp(
+              text: hintText,
+              theme: context.textStyle.copyWith(
+                fontSize: 14.sp,
+                color: ColorsDark.white,
+                fontFamily: FontFamilyHelper.poppinsEnglish,
               ),
-            );
-          }).toList(),
+            ),
+            items: items.map<DropdownMenuItem<String>>((String value) {
+              return DropdownMenuItem<String>(
+                onTap: () {},
+                value: value,
+                child: TextApp(
+                  text: value,
+                  theme: context.textStyle.copyWith(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeightHelper.medium,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
         ),
       ),
     );

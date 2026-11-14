@@ -40,62 +40,65 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      cursorColor: context.color.textColor,
-      style: TextStyle(
-        fontSize: 16.sp,
-        fontWeight: FontWeight.w500,
-        color: context.color.textColor,
-      ),
-      validator: (value) {
-        return validator!(value);
-      },
-      onChanged: onChanged,
-      keyboardType: keyboardType,
-      obscureText: obscureText,
-      maxLines: maxLines,
-      readOnly: readOnly,
-      decoration: InputDecoration(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+    return Transform(
+      transform: Matrix4.skewX(-0.2),
+      child: TextFormField(
+        controller: controller,
+        cursorColor: context.color.textColor,
+        style: TextStyle(
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w500,
+          color: context.color.textColor,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: context.color.textFormBorder!),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: context.color.textFormBorder!),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: context.color.error!),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: context.color.error!),
-        ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 16,
-        ),
-        filled: filled,
-        fillColor: fillColour,
-        suffixIcon: suffixIcon,
-        prefixIcon: prefixIcon,
-        hintText: hintText,
-        hintStyle:
-            hintStyle ??
-            context.textStyle.copyWith(
-              color: context.color.textColor,
-              fontWeight: FontWeight.w400,
-              fontSize: 14.sp,
-            ),
-        errorStyle: context.textStyle.copyWith(
-          color: context.color.error,
-          fontWeight: FontWeight.w400,
-          fontSize: 12.sp,
+        validator: (value) {
+          return validator!(value);
+        },
+        onChanged: onChanged,
+        keyboardType: keyboardType,
+        obscureText: obscureText,
+        maxLines: maxLines,
+        readOnly: readOnly,
+        decoration: InputDecoration(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: BorderSide(color: context.color.textFormBorder!),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: BorderSide(color: context.color.textFormBorder!),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: BorderSide(color: context.color.error!),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: BorderSide(color: context.color.error!),
+          ),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 16,
+          ),
+          filled: filled,
+          fillColor: fillColour,
+          suffixIcon: suffixIcon,
+          prefixIcon: prefixIcon,
+          hintText: hintText,
+          hintStyle:
+              hintStyle ??
+              context.textStyle.copyWith(
+                color: context.color.textColor,
+                fontWeight: FontWeight.w400,
+                fontSize: 14.sp,
+              ),
+          errorStyle: context.textStyle.copyWith(
+            color: context.color.error,
+            fontWeight: FontWeight.w400,
+            fontSize: 12.sp,
+          ),
         ),
       ),
     );
