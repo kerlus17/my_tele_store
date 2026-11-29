@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tele_store/core/common/animation/cart_animation.dart';
 import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
 import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
@@ -28,6 +29,24 @@ class AddToCartWidetForMain extends StatelessWidget {
           transform: Matrix4.skewY(skew),
           child: InkWell(
             onTap: () {
+              FlyToCart.run(
+                context,
+                size: 30.r,
+                flyer: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: const [
+                      BoxShadow(color: Colors.black38, blurRadius: 6),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.add_shopping_cart_rounded,
+                    size: 24.r,
+                    color: context.color.bluePinkLight,
+                  ),
+                ),
+              );
               context.read<AddProductToCartBloc>().add(
                 AddProductToCartEvent.addProduct(
                   product: product,

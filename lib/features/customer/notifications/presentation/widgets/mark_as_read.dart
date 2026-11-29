@@ -24,7 +24,7 @@ class MarkAsRead extends StatelessWidget {
               child: TextApp(
                 text: 'mark as read',
                 theme: context.textStyle.copyWith(
-                  fontSize: 20.sp,
+                  fontSize: 13.sp,
                   fontWeight: FontWeightHelper.bold,
                   color: context.color.bluePinkLight,
                 ),
@@ -37,7 +37,7 @@ class MarkAsRead extends StatelessWidget {
               child: TextApp(
                 text: 'mark as read',
                 theme: context.textStyle.copyWith(
-                  fontSize: 20.sp,
+                  fontSize: 13.sp,
                   fontWeight: FontWeightHelper.bold,
                   color: context.color.bluePinkLight,
                 ),

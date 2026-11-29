@@ -26,6 +26,7 @@ class MyColors extends ThemeExtension<MyColors> {
     required this.shimmerHighlight,
     required this.switchTrack,
     required this.cardBorder,
+    required this.ratingStar,
   });
 
   final Color? mainColor;
@@ -50,6 +51,7 @@ class MyColors extends ThemeExtension<MyColors> {
   final Color? shimmerHighlight;
   final Color? switchTrack;
   final Color? cardBorder;
+  final Color? ratingStar;
 
   @override
   ThemeExtension<MyColors> copyWith({
@@ -75,6 +77,7 @@ class MyColors extends ThemeExtension<MyColors> {
     Color? shimmerHighlight,
     Color? switchTrack,
     Color? cardBorder,
+    Color? ratingStar,
   }) {
     return MyColors(
       mainColor: mainColor ?? this.mainColor,
@@ -99,6 +102,7 @@ class MyColors extends ThemeExtension<MyColors> {
       shimmerHighlight: shimmerHighlight ?? this.shimmerHighlight,
       switchTrack: switchTrack ?? this.switchTrack,
       cardBorder: cardBorder ?? this.cardBorder,
+      ratingStar: ratingStar ?? this.ratingStar,
     );
   }
 
@@ -137,6 +141,7 @@ class MyColors extends ThemeExtension<MyColors> {
       shimmerHighlight: Color.lerp(shimmerHighlight, other.shimmerHighlight, t),
       switchTrack: Color.lerp(switchTrack, other.switchTrack, t),
       cardBorder: Color.lerp(cardBorder, other.cardBorder, t),
+      ratingStar: Color.lerp(ratingStar, other.ratingStar, t),
     );
   }
 
@@ -163,6 +168,7 @@ class MyColors extends ThemeExtension<MyColors> {
     shimmerHighlight: ColorsDark.border,
     switchTrack: ColorsDark.border,
     cardBorder: ColorsDark.pink,
+    ratingStar: ColorsDark.pinkLight,
   );
 
   static const MyColors light = MyColors(
@@ -188,5 +194,6 @@ class MyColors extends ThemeExtension<MyColors> {
     shimmerHighlight: ColorsLight.pinkSurface,
     switchTrack: ColorsLight.border,
     cardBorder: ColorsLight.pinkSoft,
+    ratingStar: ColorsLight.pinkSoft,
   );
 }

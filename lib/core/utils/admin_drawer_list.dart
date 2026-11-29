@@ -16,6 +16,7 @@ import 'package:tele_store/features/admin/add_categories/presentation/screens/ad
 import 'package:tele_store/features/admin/add_notification/presentation/screens/add_notification_screen.dart';
 import 'package:tele_store/features/admin/add_product/presentation/screens/add_product_screen.dart';
 import 'package:tele_store/features/admin/dashBoard/presentation/screens/dash_board_screen.dart';
+import 'package:tele_store/features/admin/orders_admin/screen/orders_admin_screen.dart';
 import 'package:tele_store/features/admin/users/presentation/screens/user_screen.dart';
 import 'package:tele_store/core/style/colors/colors_dark.dart';
 
@@ -103,6 +104,24 @@ List<DrawerItemModel> adminDrawerList(BuildContext context) {
       ),
       page: const AddNotificationScreen(),
     ),
+
+    DrawerItemModel(
+      icon: const Icon(
+        Icons.bike_scooter_outlined,
+        color: ColorsDark.white,
+      ),
+      title: TextApp(
+        text: 'Orders',
+        theme: context.textStyle.copyWith(
+          color: ColorsDark.white,
+          fontSize: 17.sp,
+          fontFamily: FontFamilyHelper.poppinsEnglish,
+          fontWeight: FontWeightHelper.bold,
+        ),
+      ),
+      page: const OrdersAdminScreen(),
+    ),
+
     //LogOut
     DrawerItemModel(
       icon: const Icon(

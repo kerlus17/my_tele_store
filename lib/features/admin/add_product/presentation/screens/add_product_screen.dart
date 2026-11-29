@@ -5,7 +5,6 @@ import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/style/colors/colors_dark.dart';
 import 'package:tele_store/features/admin/add_product/presentation/bloc/delete_product/delete_product_bloc.dart';
 import 'package:tele_store/features/admin/add_product/presentation/bloc/get_all_admin_products/get_all_admin_products_bloc.dart';
-import 'package:tele_store/features/admin/add_product/presentation/bloc/update_product/update_product_bloc.dart';
 import 'package:tele_store/features/admin/add_product/presentation/refactor/add_product_body.dart';
 
 class AddProductScreen extends StatelessWidget {

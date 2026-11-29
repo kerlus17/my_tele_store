@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:tele_store/core/common/widgets/custom_button_back.dart';
 import 'package:tele_store/core/common/widgets/custom_linear_button.dart';
 import 'package:tele_store/core/common/widgets/custom_text.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
@@ -22,14 +23,7 @@ class CustomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          CustomLinearButton(
-            onPressed: () {
-              context.pop();
-            },
-            child: Center(
-              child: SvgPicture.asset(AppImages.backButton),
-            ),
-          ),
+          CustomBackButton(),
           Flexible(
             child: TextApp(
               text: title,

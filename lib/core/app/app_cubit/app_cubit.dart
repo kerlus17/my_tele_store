@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tele_store/core/serves/shared_pref/pref_keys.dart';
 import 'package:tele_store/core/serves/shared_pref/shared_pref.dart';
 import 'package:flutter/material.dart';
-
 part 'app_state.dart';
 part 'app_cubit.freezed.dart';
 

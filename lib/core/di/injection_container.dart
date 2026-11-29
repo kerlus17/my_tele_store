@@ -38,6 +38,7 @@ import 'package:tele_store/features/auth/presentation/bloc/bloc/auth_bloc.dart';
 import 'package:tele_store/features/customer/cart/data/data_source/cart_data_source.dart';
 import 'package:tele_store/features/customer/cart/data/repo/cart_repo.dart';
 import 'package:tele_store/features/customer/cart/presentaion/bloc/add_product_to_cart/add_product_to_cart_bloc.dart';
+import 'package:tele_store/features/customer/cart/presentaion/bloc/payment_options/payment_options_cubit.dart';
 import 'package:tele_store/features/customer/category/data/data_source/category_data_source.dart';
 import 'package:tele_store/features/customer/category/data/repo/category_repo.dart';
 import 'package:tele_store/features/customer/category/presentation/bloc/get_category/get_category_bloc.dart';
@@ -82,6 +83,7 @@ Future<void> setupInjection() async {
   await _initFavourite();
   await _initAddProductToCartRepo();
   await _initMarkAll();
+  await _initpayment();
 }
 
 Future<void> _initCore() async {
@@ -199,6 +201,10 @@ Future<void> _initSearch() async {
 
 Future<void> _initFavourite() async {
   sl.registerFactory(() => FavouriteCubit());
+}
+
+Future<void> _initpayment() async {
+  sl.registerFactory(() => PaymentOptionsCubit());
 }
 
 Future<void> _initAddProductToCartRepo() async {

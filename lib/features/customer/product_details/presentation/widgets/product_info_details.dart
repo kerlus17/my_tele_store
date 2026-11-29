@@ -111,7 +111,7 @@ class ProductInfoDetails extends StatelessWidget {
               theme: context.textStyle.copyWith(
                 fontSize: 24.sp,
                 fontWeight: FontWeightHelper.bold,
-                color: context.color.navBarSelectedTab,
+                color: context.color.textColor,
               ),
             ),
           ],

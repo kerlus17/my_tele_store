@@ -5,6 +5,7 @@ import 'package:tele_store/features/customer/cart/data/model/cart_item_model.dar
 import 'package:tele_store/features/customer/cart/presentaion/bloc/add_product_to_cart/add_product_to_cart_bloc.dart';
 import 'package:tele_store/features/customer/cart/presentaion/controller/cart_controller.dart';
 import 'package:tele_store/features/customer/cart/presentaion/refactor/cart_body.dart';
+import 'package:tele_store/features/customer/cart/presentaion/refactor/checkout_payment.dart';
 import 'package:tele_store/features/customer/cart/presentaion/widgets/cart_summary.dart';
 
 class CartScreen extends StatelessWidget {
@@ -28,7 +29,14 @@ class CartScreen extends StatelessWidget {
 
             return CartSummary(
               subtotal: total,
-              onCheckout: () {},
+              onCheckout: () {
+                showBottomSheet(
+                  context: context,
+                  builder: (context) {
+                    return CheckoutPayment();
+                  },
+                );
+              },
             );
           },
         ),

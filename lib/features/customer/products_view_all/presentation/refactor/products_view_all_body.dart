@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tele_store/core/common/widgets/custom_product_item.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
-import 'package:tele_store/core/extentions/string_extension.dart';
 import 'package:tele_store/features/customer/products_view_all/presentation/bloc/products_view_all/products_view_all_bloc.dart';
 import 'package:tele_store/features/customer/products_view_all/presentation/bloc/products_view_all/products_view_all_state.dart';
 
@@ -14,26 +13,20 @@ class ProductsViewAllBody extends StatefulWidget {
   State<ProductsViewAllBody> createState() => _ProductsViewAllBodyState();
 }
 
-late final ScrollController _scrollController;
-
 class _ProductsViewAllBodyState extends State<ProductsViewAllBody> {
+  late final ScrollController _scrollController; 
+
   @override
   void initState() {
     super.initState();
-
-    _scrollController = ScrollController()
-      ..addListener(() {
-        context.read<ProductsViewAllBloc>().handlerPagenation(
-          scrollController: _scrollController,
-          loadingMorePosition: MediaQuery.of(context).size.height * 0.15,
-        );
-      });
+    _scrollController = ScrollController()..addListener(_onScroll);
   }
 
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
+  void _onScroll() {
+    context.read<ProductsViewAllBloc>().handlerPagenation(
+      scrollController: _scrollController,
+      loadingMorePosition: MediaQuery.of(context).size.height * 0.15,
+    );
   }
 
   @override
@@ -72,15 +65,12 @@ class _ProductsViewAllBodyState extends State<ProductsViewAllBody> {
                     itemBuilder: (context, index) {
                       final product = state.productsList[index];
 
-                  
-
                       return CustomProductItem(
                         product: product,
                         quantity: 1,
                         key: ValueKey(
                           product.id ?? index,
                         ),
-                       
                       );
                     },
                   ),

@@ -43,6 +43,14 @@ class AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: ColorsDark.white,
               ),
             )
+          : Navigator.of(context).canPop()
+          ? IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(
+                Icons.arrow_back_ios_new_rounded,
+                color: ColorsDark.white,
+              ),
+            )
           : const SizedBox.shrink(),
     ); // AppBar
   }

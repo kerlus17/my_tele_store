@@ -6,6 +6,7 @@ import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/routes/base_route.dart';
 import 'package:tele_store/features/admin/add_product/data/models/get_all_product_response.dart';
 import 'package:tele_store/features/admin/home_admin/presentation/screens/home_admin_screen.dart';
+import 'package:tele_store/features/admin/orders_admin/screen/order_detail_screen.dart';
 import 'package:tele_store/features/auth/presentation/bloc/bloc/auth_bloc.dart';
 import 'package:tele_store/features/auth/presentation/screens/login_screen.dart';
 import 'package:tele_store/features/auth/presentation/screens/signup_screen.dart';
@@ -13,6 +14,7 @@ import 'package:tele_store/features/customer/cart/presentaion/screen/cart_screen
 import 'package:tele_store/features/customer/category/presentation/screen/category_screen.dart';
 import 'package:tele_store/features/customer/main/presentaion/cubit/main_cubit.dart';
 import 'package:tele_store/features/customer/main/presentaion/screen/main_screen.dart';
+import 'package:tele_store/features/customer/order/presentation/screen/orders_screen.dart';
 import 'package:tele_store/features/customer/product_details/presentation/screen/product_details_screen.dart';
 import 'package:tele_store/features/customer/products_view_all/presentation/screen/products_view_all_screen.dart';
 import 'package:tele_store/features/customer/profile/presentation/widgets/custom_web_view.dart';
@@ -31,6 +33,8 @@ class AppRoutes {
   static const String searchScreen = 'searchScreen';
   static const String splash = 'splash';
   static const String cartScreen = 'cartScreen';
+  static const String orders = 'orders';
+  static const String orderDetailsAdmin = 'orderDetailsAdmin';
 
   static Route<void> onGenerateRoute(RouteSettings settings) {
     final args = settings.arguments;
@@ -78,18 +82,8 @@ class AppRoutes {
         );
 
       case Productdetails:
-        final product = args is ProductGetAllModel
-            ? args
-            : ProductGetAllModel(
-                args.toString(),
-                null,
-                null,
-                null,
-                null,
-                null,
-              );
         return BaseRoute(
-          page: ProductDetailsScreen(product: product),
+          page: ProductDetailsScreen(product: args! as ProductGetAllModel),
         );
       case productsViewAll:
         return BaseRoute(
@@ -99,9 +93,19 @@ class AppRoutes {
         return BaseRoute(
           page: SearchScreen(),
         );
+      case orderDetailsAdmin:
+        return BaseRoute(
+          page: OrderDetailScreen(args: args! as OrderDetailArgs),
+        );
+
       case cartScreen:
         return BaseRoute(
           page: CartScreen(),
+        );
+
+      case orders:
+        return BaseRoute(
+          page: OrdersScreen(),
         );
 
       default:

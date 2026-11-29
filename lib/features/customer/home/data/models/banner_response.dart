@@ -1,5 +1,4 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:tele_store/core/utils/app_strings.dart';
 
 part 'banner_response.g.dart';
 
@@ -12,16 +11,8 @@ class BannersResponse {
 
   final BannersData data;
 
-  List<String> get bannerImageList {
-    final list = data.bannersModel
-        .where((e) => e.title!.contains(searchBannersKeyWord))
-        .toList();
-
-    if (list.isEmpty) {
-      return [];
-    }
-    return list.first.images;
-  }
+  List<String> get bannerImageList =>
+      data.bannersModel.expand((e) => e.images).toList();
 }
 
 @JsonSerializable()

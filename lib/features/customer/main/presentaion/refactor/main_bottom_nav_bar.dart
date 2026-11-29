@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:tele_store/core/common/animation/animate_do.dart';
+import 'package:tele_store/core/common/animation/cart_animation.dart';
 import 'package:tele_store/core/di/injection_container.dart';
 import 'package:tele_store/core/enums/nav_bar_enum.dart';
 import 'package:tele_store/core/extentions/context_extension.dart';
@@ -70,15 +71,39 @@ class MainBottomNavBar extends StatelessWidget {
                                           NavBarEnum.notifications,
                                     ),
                                   ),
-                                  IconTapNavBar(
-                                    onTap: () {
-                                      cubit.selectedNavBarIcons(
-                                        NavBarEnum.cart,
-                                      );
-                                    },
-                                    icon: AppImages.carShop,
-                                    isSelected:
-                                        cubit.navBarEnum == NavBarEnum.cart,
+                                  SizedBox(
+                                    key: FlyToCart.cartKey,
+                                    child: ValueListenableBuilder<int>(
+                                      valueListenable: FlyToCart.arrived,
+                                      builder: (context, n, child) {
+                                        if (n == 0) {
+                                          return child!;
+                                        }
+                                        return child!
+                                            .animate(key: ValueKey(n))
+                                            .scaleXY(
+                                              begin: 1,
+                                              end: 1.35,
+                                              duration: 120.ms,
+                                            )
+                                            .then()
+                                            .scaleXY(
+                                              begin: 1.35,
+                                              end: 1,
+                                              duration: 160.ms,
+                                            );
+                                      },
+                                      child: IconTapNavBar(
+                                        onTap: () {
+                                          cubit.selectedNavBarIcons(
+                                            NavBarEnum.cart,
+                                          );
+                                        },
+                                        icon: AppImages.carShop,
+                                        isSelected:
+                                            cubit.navBarEnum == NavBarEnum.cart,
+                                      ),
+                                    ),
                                   ),
                                   IconTapNavBar(
                                     onTap: () {
@@ -101,7 +126,6 @@ class MainBottomNavBar extends StatelessWidget {
                                     isSelected:
                                         cubit.navBarEnum == NavBarEnum.profile,
                                   ),
-                                   
                                 ],
                               ),
                             ),
@@ -120,7 +144,7 @@ class MainBottomNavBar extends StatelessWidget {
                   left: -8,
                   child: GestureDetector(
                     onTap: () {
-                      context.pushName(AppRoutes.cartScreen);
+                      context.pushName(AppRoutes.orders);
                     },
                     child: Container(
                       height: 100.h,
@@ -131,12 +155,12 @@ class MainBottomNavBar extends StatelessWidget {
                         ),
                       ),
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: Center(
-                          child: SvgPicture.asset(
-                            AppImages.carShop,
-                            color: context.color.onAccent,
-                            height: 20.h,
+                        padding: EdgeInsets.only(bottom: 26.h, right: 5.w), 
+                        child: const Center(
+                          child: Icon(
+                            Icons.bike_scooter,
+                            size: 26,
+                            color: Colors.white,
                           ),
                         ),
                       ),

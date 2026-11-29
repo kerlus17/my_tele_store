@@ -38,7 +38,7 @@ class MainCustomerAppBar extends StatelessWidget
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CustomFadeInRight(
-                  duration: 800,
+                  duration: 600,
                   child: TextApp(
                     text: context.translate(LangKeys.chooseProducts),
                     theme: context.textStyle.copyWith(
@@ -49,7 +49,7 @@ class MainCustomerAppBar extends StatelessWidget
                   ),
                 ),
                 CustomFadeInLeft(
-                  duration: 800,
+                  duration: 600,
                   child: CustomLinearButton(
                     onPressed: () {
                       context.pushName(AppRoutes.searchScreen);
@@ -84,7 +84,7 @@ class MainCustomerAppBar extends StatelessWidget
                   TextApp(
                     text: 'Your Notifications',
                     theme: context.textStyle.copyWith(
-                      fontSize: 20.sp,
+                      fontSize: 15.sp,
                       fontWeight: FontWeightHelper.bold,
                       color: context.color.textColor,
                     ),

@@ -1,4 +1,3 @@
-// ignore_for_file: lines_longer_than_80_chars
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -19,9 +18,7 @@ class DioFactory {
       dio = Dio();
       dio!
         ..options.connectTimeout = timeOut
-        ..options.receiveTimeout = timeOut
-        ..options.headers['Authorization'] =
-            'Bearer ${SharedPref().getString(prefKeys.accessToken)}';
+        ..options.receiveTimeout = timeOut;
 
       debugPrint(
         "[USER Token] ====> ${SharedPref().getString(prefKeys.accessToken) ?? 'NULL TOKEN'}",
@@ -33,27 +30,34 @@ class DioFactory {
       return dio!;
     }
   }
-static void addDioInterceptor() {
-  dio?.interceptors.add(
-    PrettyDioLogger(
-      request: false,
-      compact: false,
-    ),
-  );
-  dio?.interceptors.add(
-    InterceptorsWrapper(
-      onRequest: (options, handler) {
-        options.headers['Authorization'] =
-            'Bearer ${SharedPref().getString(prefKeys.accessToken)}';
 
-        return handler.next(options);
-      },
-      onError: (error, handler) async {
-        if (error.response?.statusCode == 400 ||error.response?.statusCode == 401) {
-          await AppLogout().logout();
-        }
-      },
-    ),
-  );
-}
+  static void addDioInterceptor() {
+    dio?.interceptors.add(
+      PrettyDioLogger(
+        request: false,
+        compact: false,
+      ),
+    );
+    dio?.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final token = SharedPref().getString(prefKeys.accessToken);
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          return handler.next(options);
+        },
+        onError: (error, handler) async {
+          // DummyJSON answers 400 for wrong credentials, so only an
+          // expired/invalid token (401/403) on a non-login call logs out.
+          final status = error.response?.statusCode;
+          final isLogin = error.requestOptions.path.endsWith('/auth/login');
+          if ((status == 401 || status == 403) && !isLogin) {
+            await AppLogout().logout();
+          }
+          return handler.next(error);
+        },
+      ),
+    );
+  }
 }
